@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faceless: House of Thule</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a guild's war-room field manual, confident and plain-spoken (sister site to the VoA guide)
+   IDEA: a carved stone guidebook lit by the Faceless forge-portal
+   PICTURE: the FACELESS wordmark hero, then the key ladder and zone route
+   COLOUR and TYPE: charcoal stone, molten red-orange accent, tier colours muted; Cinzel + Source Sans 3
+   LAYOUT: sticky section nav, one section per hash view, tables and callouts */
+:root{color-scheme:dark;--bg:#100a0a;--bg2:#1a1211;--card:#221817;--line:#3a2a27;--ink:#efe6e2;--mute:#b3a39d;--acc:#ff5a26;--acc2:#e8401c;
+--t1:#4cbf6e;--t2:#8fb0e0;--t3:#a77bd6;--t4:#e5484d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}a:hover{color:#ff8a5c}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px);color:#fff}
+h3{font-size:21px;color:#ffd2c2;margin-top:1.6em}
+h4{margin:1.2em 0 .3em;color:#fff;font-size:17px}
+p{max-width:70ch}
+.hero{position:relative;min-height:min(62vh,560px);background:#000 url(img/hero.jpg) center/cover;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--bg))}
+.hero .in{position:relative;z-index:1;padding:0 max(5vw,16px) 28px;max-width:1240px;margin:0 auto;width:100%}
+.hero p{font-size:19px;color:#f4d8cc;margin:0}
+.hero h1{font-size:clamp(30px,4.6vw,52px);color:#fff;text-shadow:0 2px 18px #000}
+nav{position:sticky;top:0;z-index:5;background:rgba(16,10,10,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:#fff;background:var(--card)}nav a.on{color:#fff;background:var(--acc2)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section{display:none}section.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:17px;color:#fff}
+.card p{margin:0;color:var(--mute)}
+.call{background:linear-gradient(90deg,rgba(232,64,28,.18),rgba(232,64,28,.04));border:1px solid #6b2a1c;border-radius:12px;padding:14px 18px;margin:18px 0}
+.call b{color:#ffb39a}
+.warn{background:rgba(229,72,77,.1);border-color:#7a2a2d}
+.unc{display:inline-block;font-size:13px;color:#ffd27a;border:1px solid #6b5420;border-radius:6px;padding:0 6px;margin-left:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;background:var(--bg2);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#2a1c1a;color:#ffd2c2;font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tier{font-weight:700;white-space:nowrap}.T1{color:var(--t1)}.T2{color:var(--t2)}.T3{color:var(--t3)}.T4{color:var(--t4)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:18px 0}
+.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px}
+.step b{display:block;font-family:Cinzel,serif;color:#fff}.step span{color:var(--mute);font-size:15px}
+.step i{display:block;font-style:normal;color:#ffb39a;font-size:14px;margin-top:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+summary{cursor:pointer;padding:14px 18px;font-family:Cinzel,serif;font-size:19px;color:#fff;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc)}details[open] summary::after{content:"–"}
+details .bd{padding:0 18px 16px}
+details ul,details ol{margin:.3em 0 1em;padding-left:1.3em}li{margin:.2em 0}
+.tag{font-family:"Source Sans 3",sans-serif;font-size:14px;color:var(--mute);font-weight:600}
+.route{display:grid;gap:10px;margin:18px 0}
+.hop{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.hop b{font-family:Cinzel,serif;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.classes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.classes button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 15px "Source Sans 3",sans-serif;min-height:44px;cursor:pointer}
+.classes button:hover{color:#fff}.classes button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#fff}
+#sp ul{margin:0;padding-left:1.1em}#sp li{margin:.15em 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px);text-align:center}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.hop{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero"><div class="in">
+<h1>House of Thule Field Guide</h1>
+<p>How Faceless approaches HoT on TLP: keys, flagging, dream fragments, gear and every raid, kept high level.</p>
+</div></header>
+
+<nav><div class="scroll" id="nav">
+<a href="#start">Start here</a><a href="#zones">Zones</a><a href="#quests">Progression</a><a href="#raids">Raids</a><a href="#gear">Gear</a><a href="#spells">Spells</a><a href="#resources">Resources</a>
+</div></nav>
+
+<main>
+<!-- START -->
+<section id="start">
+<h2>HoT flags with keys you loot and click</h2>
+<p>House of Thule has 18 raid wins across six steps. Tier 1 and 2 open with completions. From Tier 3 on, the door is a key that drops in the previous raid's chest: loot it, right-click it, and you are flagged. Group progression runs alongside and unlocks the open-world zones for each tier.</p>
+<div class="call"><b>Rule one:</b> every key that drops must be <b>looted and used</b> by the person it's for. A key sitting in a bag flags nobody. Chests drop extra keys so people who missed an earlier win can backflag.</div>
+
+<h3>The raid ladder</h3>
+<div class="ladder">
+<div class="step" style="--c:var(--t1)"><b>Tier 1</b><span>Ritual of Terror · Tick Tock</span><i>Enter: max level is enough</i></div>
+<div class="step" style="--c:var(--t2)"><b>Tier 2</b><span>Roots of Evil · Terror in the Dark · Librarian's Nightmare · Torches of Truth</span><i>Enter: one T1 win. Drops Rusty Gate Keys</i></div>
+<div class="step" style="--c:var(--t3)"><b>Tier 3a</b><span>Guardian of the House · At World's End · Force of Eternity</span><i>Enter: Rusty Gate Key. Drops Tremulous Keys</i></div>
+<div class="step" style="--c:var(--t3)"><b>Tier 3b</b><span>Cazic's Final Stand</span><i>Enter: Tremulous Key. Drops Sanctum Keys</i></div>
+<div class="step" style="--c:var(--t3)"><b>Tier 3c</b><span>The Awakening</span><i>Enter: all 3a and 3b wins. Drops Sanctum Keys</i></div>
+<div class="step" style="--c:var(--t4)"><b>Tier 4</b><span>Sanctum Somnium, 7 events</span><i>Enter: all Tier 3 wins + Sanctum Key</i></div>
+</div>
+<p class="tag">The 85/15 rule applies: an unflagged player can come in if 85% of the raid is flagged. Requesting always needs more than entering: the zone's task arc, its group mission and every raid in the tier below.</p>
+
+<h3>Your first week, in order</h3>
+<div class="grid">
+<div class="card"><h4>1. Get to Feerrott, the Dream</h4><p>Guild hall portal, the PoK Oggok stone (pick "The Dream"), or the statue on the Greenblood River in old Feerrott.</p></div>
+<div class="card"><h4>2. Run the Tier 1 and 2 lines</h4><p>Six group missions, one per zone, earn "It's Dangerous to Go Alone" and open the Tier 3 zones.</p></div>
+<div class="card"><h4>3. Spells</h4><p>Rk. I from vendors by the House zone-in. Rk. II from Nebulous fragments, Rk. III from Tangible fragments (raid chests).</p></div>
+<div class="card"><h4>4. Build Dream Delvers faction</h4><p>Every task raises it. Level 89–90 Rk. II and III spells and the better mote gear are gated behind it.</p></div>
+</div>
+
+<h3>The 18 raids</h3>
+<table class="stack"><thead><tr><th>Tier</th><th>Zone</th><th>Raid</th><th>Request from</th><th>Say</th></tr></thead><tbody>
+<tr><td class="tier T1">Tier 1</td><td>Feerrott, the Dream</td><td>Ritual of Terror</td><td>Liss, House of Thule (Lower) zone-in</td><td>"take such a risk", zone in "go"</td></tr>
+<tr><td class="tier T1">Tier 1</td><td>House of Thule (Lower)</td><td>Tick Tock</td><td>Gananorn, Feerrott outside the House</td><td>hail, zone in "ready"</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>The Grounds</td><td>The Roots of Evil</td><td>Therys the Botanist</td><td>"intervene", zone in "go"</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>The Well</td><td>Terror in the Dark</td><td>Mortimer</td><td>"help", zone in "know"</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>The Library</td><td>The Librarian's Nightmare</td><td>The Butler, inside the House front doors</td><td>"assist", zone in "ready"</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>Erudin Burning</td><td>The Torches of Truth</td><td>Spirit of Erud</td><td>"willing", zone in "go"</td></tr>
+<tr><td class="tier T3">Tier 3a</td><td>House of Thule (Upper)</td><td>Guardian of the House</td><td>Lilth, west zone-in</td><td>"interested", zone in "depart"</td></tr>
+<tr><td class="tier T3">Tier 3a</td><td>Al`Kabor's Nightmare</td><td>At World's End</td><td>Al`Kabor</td><td>"watch", zone in "prepare"</td></tr>
+<tr><td class="tier T3">Tier 3a</td><td>Miragul's Nightmare</td><td>The Force of Eternity</td><td>Sig, top floor of the palace</td><td>"promise", then Brain, Magic or Body, "ready"</td></tr>
+<tr><td class="tier T3">Tier 3b</td><td>Fear Itself</td><td>Cazic's Final Stand</td><td>Gallentin the Adventurer</td><td>"help", zone in "ready"</td></tr>
+<tr><td class="tier T3">Tier 3c</td><td>Morell's Castle</td><td>The Awakening</td><td>Towerguard Melbur, foot of the Somnium steps</td><td>"wake", zone in "ready"</td></tr>
+<tr><td class="tier T4">Tier 4</td><td>Sanctum Somnium</td><td>Taking the Tower · Essence of Dreams · Under the Sea · Islands of Sand · Elements of a Dream · Cages of Testing · Morell Ascendant</td><td>Towerguard Raena</td><td>"leave", zone in "fight"</td></tr>
+</tbody></table>
+<p class="tag">Each raid win also grants that zone's "Conqueror of" achievement. Somnium's seven events share one expedition and are done in tower order.</p>
+</section>
+
+<!-- ZONES -->
+<section id="zones">
+<h2>Zones and getting around</h2>
+<p>Tier 1 and 2 zones are open from day one. Tier 3 open world needs <b>It's Dangerous to Go Alone</b> (group or raid version). Tier 4 needs <b>Have Fun Storming the Castle</b>. Border colour is the tier.</p>
+<div class="route">
+<div class="hop" style="--c:var(--t1)"><b>Tier 1</b><div class="chips"><span class="chip">Feerrott, the Dream<small>Hub. Guild hall, PoK, old Feerrott</small></span><span class="chip">House of Thule, Lower Floors<small>Door on the south wall, west of the Cazic temple</small></span></div></div>
+<div class="hop" style="--c:var(--t2)"><b>Tier 2</b><div class="chips"><span class="chip">The Grounds<small>North out of Lower. Druid and wizard port</small></span><span class="chip">The Well<small>Southeast corner of the Grounds</small></span><span class="chip">The Library<small>Northwest of Lower</small></span><span class="chip">Erudin Burning<small>Door in the northeast of Lower</small></span></div></div>
+<div class="hop" style="--c:var(--t3)"><b>Tier 3</b><div class="chips"><span class="chip">House of Thule, Upper Floors<small>Either staircase in Lower, click the bars. Statues south of zone-in swap east/west</small></span><span class="chip">Al`Kabor's Nightmare<small>Northwest of Upper (west side)</small></span><span class="chip">Miragul's Nightmare<small>From Upper</small></span><span class="chip">Fear Itself<small>From Upper, past the spider area</small></span></div></div>
+<div class="hop" style="--c:var(--t4)"><b>Tier 4</b><div class="chips"><span class="chip">Morell's Castle<small>Steps from Upper</small></span><span class="chip">Sanctum Somnium<small>Steps from Morell's Castle</small></span></div></div>
+</div>
+<h3>Feerrott, the Dream: what's there</h3>
+<p>The safe area at the guild hall zone-in feels like Oggok's entrance. Guards that con KOS won't attack inside it. You'll find spell vendors, a banker, a parcel NPC, a soulbinder and Rupkerr (start of group progression). Like Seeds of Destruction, it lets you zone out to the old versions of some zones with no direct way back.</p>
+<table class="stack"><thead><tr><th>NPC</th><th>Where</th><th>Sells or does</th></tr></thead><tbody>
+<tr><td>Zeflmin Werlikanin</td><td>Guild hall</td><td>Turn in a Crystallized Dream of the Feerrott to port to the Dream</td></tr>
+<tr><td>Zande Vorich</td><td>Feerrott, near the PoK book</td><td>Shroud of Dreams, Coalescing Agents, Inchoate (T2) templates</td></tr>
+<tr><td>Ginale Vaultseeker</td><td>Feerrott, outside the House zone-in</td><td>Nebulous (T3) and Amorphous (T4) templates</td></tr>
+<tr><td>Rotharran Radhelm</td><td>Feerrott</td><td>Dream Mote vendor: some Rk. I spells and faction-gated jewelry and charms</td></tr>
+<tr><td>Kaelynn Stearns</td><td>Feerrott safe area (north)</td><td>Rk. II spells for Nebulous Dream Fragments, plus portal spells</td></tr>
+<tr><td>Spensur</td><td>The Grounds, -60, -1685, -100</td><td>Rk. III spells for Tangible Dream Fragments</td></tr>
+</tbody></table>
+</section>
+
+<!-- QUESTS -->
+<section id="quests">
+<h2>Group progression by zone</h2>
+<p>Every zone has a partisan line that ends in a group mission. Missions are the flags: the six in Tiers 1–2 give <b>It's Dangerous to Go Alone</b> (Tier 3 zones), the four in Tier 3 give <b>Have Fun Storming the Castle</b> (Tier 4 zones). Most tasks reward Dream Delvers faction and Dream Motes; missions pay the most. Phrase is what you say to the giver. S = solo, G = group. Every quest name links to its full step-by-step walkthrough on Allakhazam.</p>
+<div class="call"><b>Level gates:</b> 75 to start HoT tasks, 87 for most Tier 3 tasks and all Tier 3 missions, 88 for all Tier 4 tasks and missions. For group missions only the hailer or looter has to turn in.</div>
+<div id="qz"></div>
+</section>
+
+<!-- RAIDS -->
+<section id="raids">
+<h2>Raid strategies</h2>
+<p>High-level strats in our own words. Read the overview, know your job, and watch emotes. Items marked <span class="unc">unconfirmed</span> are community reports to check on your next kill.</p>
+<div id="rz"></div>
+</section>
+
+<!-- GEAR -->
+<section id="gear">
+<h2>Gear and loot</h2>
+<h3>Visible armor</h3>
+<p>Every piece is combined in a <b>Shroud of Dreams</b> (Zande Vorich, 1,050pp). Group and raid armor use the same container, agent and templates; only the Remnant changes. Remnants are slot-specific and No Drop.</p>
+<div class="grid">
+<div class="card"><h4>Tier 1</h4><p>Remnant + Coalescing Agent + player-made Vanadium (plate/chain, smithing) or Immaculate (silk/leather, tailoring) template.</p></div>
+<div class="card"><h4>Tier 2–4 upgrade</h4><p>New tier's Remnant + your previous tier piece. No agent or template needed.</p></div>
+<div class="card"><h4>Tier 2–4 from scratch</h4><p>Remnant + Agent + template: Inchoate T2 (Zande, 10,500pp), Nebulous T3 (Ginale, 13,125pp), Amorphous T4 (Ginale, 15,750pp).</p></div>
+</div>
+<table class="stack"><thead><tr><th>Tier</th><th>Group Remnant (named drops)</th><th>Raid Remnant</th><th class="n">Group HP/mana</th><th class="n">Raid HP/mana</th></tr></thead><tbody>
+<tr><td class="tier T1">1</td><td>Abstruse · Feerrott, Lower</td><td>Enigmatic</td><td class="n">940–995</td><td class="n">1560–1700</td></tr>
+<tr><td class="tier T2">2</td><td>Recondite · Grounds, Well, Library, Erudin</td><td>Esoteric</td><td class="n">1120–1200</td><td class="n">1725–1890</td></tr>
+<tr><td class="tier T3">3</td><td>Ambiguous · Upper, Al`Kabor's, Miragul's, Fear</td><td>Obscure</td><td class="n">1250–1375</td><td class="n">1990–2100</td></tr>
+<tr><td class="tier T4">4</td><td>Lucid · Morell's Castle, Somnium</td><td>Perspicuous</td><td class="n">1400–1575</td><td class="n">2055–2280</td></tr>
+</tbody></table>
+<div class="two">
+<table><thead><tr><th>Remnant suffix</th><th>Slot</th></tr></thead><tbody>
+<tr><td>of Knowledge</td><td>Head</td></tr><tr><td>of Desire</td><td>Chest</td></tr><tr><td>of Devotion</td><td>Arms</td></tr><tr><td>of Truth</td><td>Wrist</td></tr><tr><td>of Greed</td><td>Hands</td></tr><tr><td>of Fear</td><td>Legs</td></tr><tr><td>of Survival</td><td>Feet</td></tr>
+</tbody></table>
+<table><thead><tr><th>Coalescing Agent (Zande, 1,050pp)</th><th>Classes</th></tr></thead><tbody>
+<tr><td>Consort</td><td>Beastlord, Magician</td></tr><tr><td>Dedicant</td><td>Cleric, Shaman</td></tr>
+<tr><td>Dream</td><td>Bard, Enchanter</td></tr><tr><td>Druadic</td><td>Druid, Ranger</td></tr>
+<tr><td>Intensity</td><td>Berserker, Wizard</td></tr><tr><td>Martialism</td><td>Rogue, Warrior</td></tr>
+<tr><td>Necrotic</td><td>Necromancer, Shadowknight</td></tr><tr><td>Purification</td><td>Monk, Paladin</td></tr>
+</tbody></table>
+</div>
+<p class="tag">Example: a Shadowknight T4 helm from scratch is Perspicuous Remnant of Knowledge + Necrotic Coalescing Agent + Amorphous Plate Helm in a Shroud of Dreams. Necros, SKs, shamans and beastlords can swap a wrist piece's focus by putting it in a Shroud alone. Raid sets are named "Armor of the ___".</p>
+
+<h3>What every raid chest gives</h3>
+<ul>
+<li><b>2 Remnants</b> for the tier, your pick of slot.</li>
+<li><b>4 Tangible Dream Fragments</b> for Rk. III spells.</li>
+<li><b>2–3 items</b> from the event's list (weapons, jewelry, shields, visible extras).</li>
+<li><b>Keys</b> where the tier calls for them (see Start here).</li>
+<li>Sometimes a <b>Lucid Globe of Phantasmic Power</b> (cultural augment) and a bonus item.</li>
+</ul>
+<p class="tag">Tick Tock's and Ritual of Terror's chests have been reported as locked: bring a flagged rogue or bard. <span class="unc">unconfirmed</span></p>
+
+<h3>Dream Motes and Dream Delvers</h3>
+<p>Tasks pay Dream Motes (5 to 60 each; missions pay most) and Dream Delvers faction. Rotharran Radhelm sells for 30 motes: some Rk. I spells (indifferent), and jewelry, belts, cloaks and charms in three sets that unlock with faction: Fearful Reverie (apprehensive), Disturbing Visions (amiable), Elusive Eidolon (kindly).</p>
+</section>
+
+<!-- SPELLS -->
+<section id="spells">
+<h2>Spells and ranks</h2>
+<table class="stack"><thead><tr><th>Rank</th><th>Where</th><th>Cost</th><th>Tradeable</th></tr></thead><tbody>
+<tr><td>Rk. I</td><td>Vendors by the House zone-in in the Feerrott: Feril Brandigar (86), William the Tall (87), Dyla (88), Gonop (89), Kyluc (90). The rest from Rotharran Radhelm</td><td>Platinum, or 30 Dream Motes (indifferent)</td><td>No</td></tr>
+<tr><td>Rk. II</td><td>Turn in a <b>Nebulous Dream Fragment</b> to Kaelynn Stearns, Feerrott</td><td>Fragments drop from every HoT named, some trash and mission chests</td><td>Fragments and spells: yes</td></tr>
+<tr><td>Rk. III</td><td>Turn in a <b>Tangible Dream Fragment</b> to Spensur, The Grounds</td><td>Four per raid chest</td><td>Spells: no <span class="unc">unconfirmed</span></td></tr>
+</tbody></table>
+<table><thead><tr><th>Fragment</th><th class="n">Spell level</th></tr></thead><tbody>
+<tr><td>Minor</td><td class="n">86</td></tr><tr><td>Lesser</td><td class="n">87</td></tr><tr><td>Median</td><td class="n">88</td></tr><tr><td>Greater</td><td class="n">89</td></tr><tr><td>Glowing</td><td class="n">90</td></tr>
+</tbody></table>
+<div class="call"><b>How the turn-in works:</b> hand in the fragment, get a task, then pick the spell from your class's list for that level. If nothing on the list is useful, you can pick the fragment back. Level 89 and 90 picks need Dream Delvers faction (sources disagree on indifferent vs amiable), so keep doing tasks.</div>
+<p>Portal spells are bought from Kaelynn Stearns.</p>
+<h3>What your class can pick</h3>
+<p>Pick your class. Each row is one fragment turn-in: choose one line. Spells joined with <b>+</b> come together from a single fragment. Rk. III turn-ins to Spensur offer the same spells at Rank III.</p>
+<div class="classes" id="cls" role="tablist" aria-label="Class"></div>
+<table class="stack" id="sp"><thead><tr><th class="n">Level</th><th>Fragment</th><th>Choices</th></tr></thead><tbody></tbody></table>
+<p class="tag">From Allakhazam's Rank II turn-in pages, with comment corrections applied. A few names are spelled differently in game than on the page (Mana Reiteration vs Mana Recursion); trust what Kaelynn shows you.</p>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+<h2>Resources</h2>
+<div class="grid">
+<div class="card"><h4><a href="https://everquest.allakhazam.com/wiki/eq:Raiding_In_House_of_Thule">Allakhazam HoT guides</a></h4><p>Overview, progression, raiding and armor guides, plus a quest page for every raid event.</p></div>
+<div class="card"><h4><a href="https://hot.eqresource.com/">EQResource HoT</a></h4><p>Task walkthroughs, named lists, spells and armor combines.</p></div>
+<div class="card"><h4><a href="https://www.raidloot.com/raid/hot1">Raidloot</a></h4><p>Loot by raid, with upgrade search.</p></div>
+<div class="card"><h4><a href="https://www.eqtraders.com/">EQ Traders</a></h4><p>Vanadium and Immaculate template recipes for Tier 1 armor.</p></div>
+</div>
+<p class="tag">Strategies by Faceless. Facts checked against Allakhazam and EQResource; written in our own words.</p>
+</section>
+</main>
+<footer><a href="../">All Faceless guides</a> · Faceless · Mischief &amp; Teek · House of Thule field guide</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// [order, quest, giver, say, S/G, note]
+const Z=[
+["Feerrott, the Dream","T1",[[1,"An Expedition Gone Awry","Rupkerr","help","S",""],[2,"Uncovering the Truth","Rupkerr","pages","S","4 journal pages from lizardmen, not pre-lootable"],[3,"A Cursed Cure","Rupkerr","willing","S","Only 2 adder spawns, one is Sable's PH. Waterfall click must be in the open zone"],[4,"Fall of the Tae Ew","Rupkerr","instrument destruction","G","Mission, zone in “depart”. Required"]]],
+["House of Thule, Lower Floors","T1",[[1,"The Beast of Rot","Researcher Breoro","potion of rot","S","Request all four potions at once"],[1,"The Beast of the Unknown","Researcher Breoro","potion of the unknown","S",""],[1,"The Beast of Rage","Researcher Breoro","potion of rage","S",""],[1,"The Beast of Horror","Researcher Breoro","potion of horror","S",""],[2,"Welcome to My Nightmare","Researcher Breoro","ready","G","Mission, zone in “go”. Required"]]],
+["The Grounds","T2",[[1,"Giladan's Assistant","Giladan the Botanist","help","S","Bone golems and male bone crafters see invis"],[2,"What a Mess","Giladan the Botanist","speak","S",""],[3,"It Only Gets Worse","Giladan the Botanist","bark","S","Faernoc roams east and west"],[4,"The Gardener","Gardener Aeriht","stop","G","Mission, zone in “ready”. Also needs Fall of the Tae Ew and Welcome to My Nightmare"]]],
+["The Well","T2",[[1,"Down the Hole","Dtaemi","find","S","Fake wall to Dtaemi, halfway between water surface and floor. Invis before zoning in"],[2,"All Alone","Dtaemi","helping","S",""],[3,"At Peace I Will Be","Dtaemi","bonesmith","S",""],[4,"No Freedom in Death","Fallen Soul","help","G","Mission, zone in “ready”. Exactly 20 corrupted on the south side"]]],
+["The Library","T2",[[1,"Interview with a Scholar","Scholar Kintorom","interview","S",""],[2,"History of the World, Part 2","Scholar Kintorom","locate","S","Book ground spawns are smaller than the books around them"],[3,"Book of Secrets","Scholar Kintorom","dream","G","Clear Vesrad's room before hailing"],[4,"The Stuff of Dreams","Scholar Kintorom","confront","G","Mission, zone in “proceed”"]]],
+["Erudin Burning","T2",[[1,"Heretics Among Us","Weligon Steelherder","agree","S",""],[2,"The Fallen Citadel","Weligon Steelherder","assistance","S",""],[3,"Erudin's Apocalypse","General Arbin Derrex","do","S",""],[4,"The Destroyer's Den","General Arbin Derrex","appealing","S",""],[5,"Raiders of the Sacred Tomes","Spirit of Erud","undertake","S","Not repeatable"],[6,"The Illuminating Truth","General Arbin Derrex","willing","G","Mission, zone in “leave”. Hail all three guildmasters even though the task list doesn't say so"]]],
+["House of Thule, Upper Floors","T3",[[1,"Morzad Chronicle: Argan's Memoir","Abbit Scribbletch","help","S","Rotdogs to the northwest see invis"],[2,"Abbit's Betrayal","Abbit Scribbletch","fake","S","Clear the Agent of Morzad's room first"],[3,"Never Trust a Morzad","Abbit Scribbletch","speak","S",""],[4,"Dead or Alive or Other","Abbit Scribbletch","take","S","Clear Khalis's room first"],[5,"The Morzad Confrontation","Abbit Scribbletch","kill","S",""],[6,"Redemption","Lilth","stop","G","Mission, zone in “know”. Pet pull where you can"]]],
+["Al`Kabor's Nightmare","T3",[[1,"The Rivervale Ruins","Dreezil Stickens Pocketdip","try","S","Afterward, say “Everfrost” to Dreezil to port"],[2,"Wastelands of Everfrost","Dagda Icefury","aid","S","Skeletons see invis. Then say “Faydark”"],[3,"Faydark's Shadow","Sionachie Heartsinger","help","S","Then say “Dreadlands”"],[4,"A Struggle to Survive","","","S","Required before the mission"],[5,"Catastrophic Power","Elard Velsorn (Upper)","enter","G","Mission, zone in “proceed”. Hail Al`Kabor once only, a second hail restarts the timer"]]],
+["Miragul's Nightmare","T3",[[1,"The Sword of Shadows","Pick up and right-click A Mysterious Sword","","S","These five in any order"],[1,"Beauty Lost","Yilian","help","S",""],[1,"Please Release Me","Hiljorin","assist","S",""],[1,"Such a Prankster","Mylzital","back","S",""],[1,"Prisoner of the Portal","a glittering portal","help","S",""],[2,"Miragul's Vendetta","Nightmare Emissary","master","G","Mission"]]],
+["Fear Itself","T3",[[1,"Bite of the Beast","Marza D`Vour","help","S",""],[2,"Follower of Fear","Alezra D`Vour","trials","S",""],[3,"At the Altar of Fear","Alezra D`Vour","ready","S",""],[4,"An Offering to Thule","Tiseth the Thrall","meet","G","Mission. Also needs Redemption, Catastrophic Power and Miragul's Vendetta"]]],
+["Morell's Castle","T4",[[1,"Satyrical Riddles","Griklund the Satyrist","accept","S","These five in any order"],[1,"Gouzah Safari","Gurroth Aberrine","ready","G",""],[1,"The Pirate's Blues","Nollibene the Deckhand","assist","S",""],[1,"A Few Buckets of Sand","Zinahra the Haunted","please","S",""],[1,"Suspiciously Sweet Treats","Zairia","ingredients","S",""],[2,"The Staff Retreat","Twereus Ulithain","help","S",""],[3,"Hippity Hoppity Kill","Braelin Arden (Upper)","help","G","Mission"]]],
+["Sanctum Somnium","T4",[[1,"Morell's Sanctuary","Sage Jarith","search","S",""],[2,"Dreamland Assault","Sage Jarith","device","S",""],[3,"The Key to the Tower","Sage Jarith","device","S",""],[4,"Morell's Challenge","Buck Witherspoon","taking","G","Mission"],[5,"Morell Ascendant","Twereus Ulithain","action","G","Mission, zone in “lead”. Needs all Morell's Castle tasks and Jarith's three"],["","Me Gold!","Seamus Greendream","beggar","S","Optional"],["","Stash and Go","Salvonius","say","S","Optional"]]]
+];
+const QID={"An Expedition Gone Awry":5125,"Uncovering the Truth":5126,"A Cursed Cure":5127,"Fall of the Tae Ew":5136,
+"The Beast of Rot":5122,"The Beast of the Unknown":5123,"The Beast of Rage":5121,"The Beast of Horror":5120,"Welcome to My Nightmare":5142,
+"Giladan's Assistant":5157,"What a Mess":5158,"It Only Gets Worse":5159,"The Gardener":5160,
+"Down the Hole":5153,"All Alone":5154,"At Peace I Will Be":5155,"No Freedom in Death":5156,
+"Interview with a Scholar":5124,"History of the World, Part 2":5143,"Book of Secrets":5144,"The Stuff of Dreams":5145,
+"Heretics Among Us":5161,"The Fallen Citadel":5162,"Erudin's Apocalypse":5163,"The Destroyer's Den":5164,"Raiders of the Sacred Tomes":5165,"The Illuminating Truth":5166,
+"Morzad Chronicle: Argan's Memoir":5197,"Abbit's Betrayal":5198,"Never Trust a Morzad":5199,"Dead or Alive or Other":5200,"The Morzad Confrontation":5201,"Redemption":5202,
+"The Rivervale Ruins":5208,"Wastelands of Everfrost":5209,"Faydark's Shadow":5210,"A Struggle to Survive":5215,"Catastrophic Power":5216,
+"The Sword of Shadows":5227,"Beauty Lost":5228,"Please Release Me":5230,"Such a Prankster":5231,"Prisoner of the Portal":5229,"Miragul's Vendetta":5232,
+"Bite of the Beast":5235,"Follower of Fear":5236,"At the Altar of Fear":5237,"An Offering to Thule":5234,
+"Satyrical Riddles":5240,"Gouzah Safari":5238,"The Pirate's Blues":5242,"A Few Buckets of Sand":5241,"Suspiciously Sweet Treats":5239,"The Staff Retreat":5243,"Hippity Hoppity Kill":5244,
+"Morell's Sanctuary":5245,"Dreamland Assault":5246,"The Key to the Tower":5247,"Morell's Challenge":5248,"Morell Ascendant":5249,"Me Gold!":5277,"Stash and Go":5276};
+const QU=id=>'https://everquest.allakhazam.com/db/quest.html?quest='+id;
+const ql=n=>QID[n]?`<a href="${QU(QID[n])}">${esc(n)}</a>`:esc(n);
+document.getElementById('qz').innerHTML=Z.map(([z,t,rows])=>`<details><summary>${esc(z)} <span class="tag tier ${t}">Tier ${t.slice(1)}</span></summary><div class="bd"><table class="stack"><thead><tr><th class="n">Order</th><th>Quest</th><th>Giver</th><th>Say</th><th>Type</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="n">${esc(r[0])}</td><td><b>${ql(r[1])}</b>${r[5]?` <span class="tag">· ${esc(r[5])}</span>`:''}</td><td>${esc(r[2])}</td><td>${r[3]?'“'+esc(r[3])+'”':''}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+
+const U='<span class="unc">unconfirmed</span>';
+const R=[
+["Feerrott: Ritual of Terror","Tier 1",`<p>Four small temples sit outside Cazic Thule's temple: Archon of Anxiety, Cenobite of Fear, Diviner of Dread and Templar of Terror. Everything builds to killing those four.</p><ol>
+<li><b>Lizardmen:</b> clear the linked packs of five (one disciple, four servants). Mezzable, stunnable, rootable. Servants root and DoT. After enough kills the rest leave and Kerchak unlocks.</li>
+<li><b>Kerchak</b> (gorilla at the base of the ramp): mem blur, a stun/silence glare and a big knockback throw. His death starts the event; about 90 seconds until the first mini.</li>
+<li><b>Seven minis, in order,</b> each 20 seconds after the last: Boogeymonster, Frightflinger (banishes someone across the zone), Tentacle Terror Mentor, Thoughtleader (charms), Turbulance Toad (fear, big PBAE), Spinefreezer Queen (spider adds), Grime.</li>
+<li><b>Glyphs:</b> four of the minis drop a glyph tied to one temple. Looting it gives an emote naming the temple and a one-time debuff. The glyph isn't clicked: the holder runs to that temple.</li>
+<li><b>Temples:</b> after Grime dies, all four glyph holders reach their temples <b>at the same time, within 20 seconds</b>, or adds spawn until they do. Move them to the ramps early; Grime's root can hold you up.</li>
+<li><b>Four temple named:</b> any order, but all dead within 40 minutes of Grime. Keep each in its temple. Chest spawns on the ramp.</li></ol>
+<div class="call warn"><b>Resets:</b> Kerchak idle 10–15s, any mini idle 60–90s, or a temple named idle 60–90s after aggro. Fear adds (fetid fiends, nightmares) arrive every 60–90 seconds from Kerchak on.</div>`],
+["House of Thule: Tick Tock","Tier 1",`<p>Say "Consider this my word!" to Gananorn inside to start the clock. Move away from the zone-in first: a Rotdog Howler spawns there.</p><ol>
+<li><b>Four rooms, 16 mobs.</b> Rooms in any order, but each room has a fixed kill order. Every kill adds time; an aggroed mob that outlives its window resets the event.
+<ul><li>Terrors: Bloodthirsty, Living, Hulking, Giant</li><li>Skeletons: Fiery, Icy, Decaying, Mossy</li><li>Rotdogs: Pup, Young, Mature, Alpha Male</li><li>Spiders: Anagorn, Brimiel, Cilithik, Drioan</li></ul>
+The 16 are immune to stun, mez and root. Statues in the lobby don't aggro.</li>
+<li><b>Rotdog Howlers</b> roam and hit for ~25k. Avoid them; an aggroed howler left alive resets the event.</li>
+<li><b>The Nightmare Clock</b> (lobby, rooted) after all 16 die. PBAE DoT and snare, an attack-speed slow, and a PBAE stun for ~40k. Adds from the stairs at 75/50/25%, six per wave: sleeper cubes (stunnable), frightful skeletons (rootable), nightmare guardians (mezzable). Adds don't despawn when the clock dies.</li></ol>`],
+["The Grounds: The Roots of Evil","Tier 2",`<p>Get to the southwest edge fast after zoning in (rotdogs spawn), or banner in. Clear around Thornbustle: mulch heaps mez, brambly heaps don't.</p><ul>
+<li>Thornbustle is leashed to a small area and has a damage shield you can't dispel.</li>
+<li><b>Cure Composting Funk</b> or it becomes Methane Explosion (50k unresistable).</li>
+<li>Vegetentacles roots and stacks poison counters. Slime Stream is a directional disease snare.</li>
+<li><b>Death limit:</b> around 30 player deaths resets the event.</li>
+<li>Reports say the chest only spawned after Haelgord, Koransander and Beritoza died before Thornbustle. ${U}</li></ul>`],
+["The Well: Terror in the Dark","Tier 2",`<p>Say "stop" to Mortimer to spawn the tentacle terrors in the east cavern. You have <b>40 minutes</b>.</p><ul>
+<li>Tentacle terrors are rooted with one aggro at a time; Spinning Tentacles is a ~50k PBAE knockback. Levitate helps.</li>
+<li><b>At 50%</b> a terror splits into two unrooted voracious terrors (no mez, stun or snare) and casts Protofission on the way out: PBAE plus a silence/slow disease. Set up by the stalagmite and duck behind it at 50%. Another rooted terror wakes at each split.</li>
+<li>Adds every 60–70 seconds: either one big unmezzable mob or 8–10 mezzable spider swarms. Kill them fast and don't let them overlap a split.</li>
+<li><b>Don't step on black oozes</b>; they teleport you somewhere bad.</li></ul>`],
+["The Library: The Librarian's Nightmare","Tier 2",`<ol>
+<li><b>Book piles:</b> click piles in the lower library; each spawns 1–2 book dervishes. One drops the Words of Opening.</li>
+<li>Give it to the Butler, say "Love is the consumption of self", then "prepared". A 4-minute timer starts, silence auras go up and animated books spawn every minute.</li>
+<li><b>Stories:</b> click second-floor pedestals until you have killed all three: Miss Muffet ("a spider"), The Piper (Billy the Piper and his rats; send someone who can drop Billy fast), and The Dwarves (seven dwarves, Whiteshoals and Lost Love).</li>
+<li><b>The Librarian</b> is shielded until all three stories are dead: kite or offtank her. She ports the top six on hate around the zone; adds at 80/65/50/35/20%. Fight her near the Butler. Win at 10%.</li></ol>
+<div class="call warn"><b>Don't kill her early.</b> Reports say killing the Librarian before all three stories reset the event. ${U}</div>`],
+["Erudin Burning: The Torches of Truth","Tier 2",`<p>Four players say "torch" to the Spirit of Erud. Torchbearers are snared and held at 50% HP while carrying it; never put a lit torch in your bags. Say "ready" to start each phase.</p><ol>
+<li><b>Lanken Rjarn</b> (tunnel): clear skeleton sets and tunnelers (about one a minute). Fire AEs and a knockback.</li>
+<li><b>Ghanlin Skyfire</b> (outside the tunnel): roams between three portal pads and the adds depend on which portal. Scattered Comets is a ~45k AE.</li>
+<li><b>Markus Jaevins</b> (library perimeter): adds are only killable with torchbearers close.</li>
+<li><b>Terris Thule</b> (library): torchbearers stay on the library roof. She ports between five spots with adds, dispels and stuns; at 10% she goes to the roof and skeletons spawn until she dies.</li></ol>
+<div class="call warn"><b>Fails:</b> a torchbearer dying or wandering off before a guildmaster dies turns him back into an unattackable Erudite. If torchbearers aren't back on the roof within 85 seconds, or Terris idles, Elimination of Nightmares hits the whole zone. A wipe resets to the start of the current phase.</div>`],
+["House of Thule Upper: Guardian of the House","Tier 3a",`<p>Lilth is rooted and summons. Her two big AEs: <b>Banshee Wail</b> (PBAE: curse counters, heavy DoT, blind, accuracy debuff) and <b>Night Terrors</b> (charm or AE fear). Bring instant gate potions (Vial of Swirling Smoke, from Gregory Maligus in PoTranq).</p><ol>
+<li><b>Ice halls, to 80%:</b> nine guardians and beasts spawn on the hail. Optional, but killing them is safest. At 80% Lilth warps and two icy abominations go live.</li>
+<li><b>Golem, to 50%:</b> split the groundshattering golem first. Earthshock is a ~40k PBAE that can feign you. Then Lilth to 50% in the fire wing; a portal takes you to the other half.</li>
+<li><b>Zombies, to 20%:</b> three web-encrusted zombies (stun, mez), then Lilth in the spider area.</li>
+<li><b>Mini named</b> on the way to her last room: Fearspinner (stacking poison), Spineslicer (-540 AC), Fogweaver (directional silence/amnesia), Bosco (PBAE blind).</li>
+<li><b>Final:</b> kill her in the cage room south of Bosco.</li></ol>
+<p class="tag">Small-group tip from our walkthrough: summon-tank her and joust both AEs on a called timer; banner and campfire placed ahead of each phase save a long run.</p>`],
+["Al&#96;Kabor's Nightmare: At World's End","Tier 3a",`<ol>
+<li><b>Everfrost:</b> invis to Dagda Icefury's tower and tell her "stay": four ice giants and Zephyrcrush. Snow Flurry is a targeted silence AE with a ~9 second emote; that person moves away. Then Dabner sends you to Kelethin.</li>
+<li><b>Faydark:</b> invis to the Felwithe ruins; Sionachie sends you to the Dreadlands.</li>
+<li><b>Dreadlands:</b> hail Al&#96;Kabor to start an ~8 minute timer. Keep Thubr, Dagda, Sir Jevik and Dreezil out of the four elemental spirals with "Go north/south/east/west". Skeletons start around 3 minutes; kill or kite them off the NPCs. Dabner can heal the NPCs now and then.</li>
+<li><b>Al&#96;Kabor</b> goes live when the timer ends: no rampage, adds every ~30 seconds (bloodbane skeletons and book dervishes). Whirling Distemper spreads to people near you. Adds pulled onto the grass reset.</li></ol>`],
+["Miragul's Nightmare: The Force of Eternity","Tier 3a",`<p>Three rooms at once. Start them together or everyone gets Endless Diminishment and Ennui. A room left idle 3 minutes resets.</p>
+<h4>Room split</h4><ul>
+<li><b>Magic (Synarcana):</b> caster-heavy. It swaps between melee-vulnerable and spell-vulnerable. Magical motes must die within 60 seconds to the matching spell type: white cold, blue magic, green poison, red fire.</li>
+<li><b>Body (Miragul's Lich):</b> tanks plus 1–2 enchanters. Mez the Corpse Bombs; killing one is a big AE.</li>
+<li><b>Brain:</b> one pure caster plus 1–2 DPS groups, no tank. Kill 24 mobs, collect the drops, combine and click.</li></ul>
+<div class="two"><table><thead><tr><th>Combine</th><th>From</th></tr></thead><tbody>
+<tr><td>Spot of Bother ×1</td><td>Inkblot + Wandering Thought</td></tr><tr><td>Shining Power ×3</td><td>Word of Power + Gem of Power</td></tr><tr><td>Inspiring Power ×1</td><td>Insight to Power + Inspiring Insight</td></tr></tbody></table>
+<table><thead><tr><th>Click on</th><th>Faceless order</th></tr></thead><tbody>
+<tr><td>Miragul's Mind</td><td>Shining Power ×3, then Inspiring Power</td></tr><tr><td>Expunged Evil</td><td>Spot of Bother, Lady's Favor, Secret Password ×3</td></tr></tbody></table></div>
+<p class="tag">Keep Lady's Favor and the Secret Passwords uncombined. Community reports disagree on whether to finish Mind or Evil first; one says Mind first locked them up.</p>
+<h4>Miragul Reformed</h4><ul>
+<li><b>Curse of Miragul:</b> 30 second death touch countdown; leave the inner room to clear it.</li>
+<li><b>80%:</b> splits into Shattered Mind, Broken Body and Erratic Power. Bring all three to 50% within 4% of each other. Leaving the inner circle resets them.</li>
+<li><b>Final burn:</b> Dread Constructs from 50% don't despawn; root and snare them.</li></ul>`],
+["Fear Itself: Cazic's Final Stand","Tier 3b",`<p>Everyone gets a <b>Dagger of Self-Sacrifice</b>. Say "begin" to Gallentin: Dread, Fright and Terror spawn with trash and a <b>12-minute timer</b>.</p><ol>
+<li><b>Golems:</b> kill Dread (NW), Fright (SW) and Terror (SE) and their trash before the timer. Kill boogeymen fast; they give nearby mobs 120k HP. Use the dagger on "an adventurer" NPCs away from the raid so Cazic chases them, not you. Timer out: everything warps into the Ring of Fire.</li>
+<li><b>100–30%:</b> HP locks at 79/64/49/34%, released by his "disgorges" emote. Spectre adds from 65%.</li>
+<li><b>30–4%:</b> fear and death touch auras on the ground; stay out. Push to 4% fast.</li>
+<li><b>4%:</b> he goes inactive for a long emote, then comes back for the final stand.</li></ol>
+<table class="stack"><thead><tr><th>Emote</th><th>Do this</th></tr></thead><tbody>
+<tr><td>"remove four of your enhancement spells"</td><td>Click off four buffs</td></tr>
+<tr><td>"come to me, or you shall suffer"</td><td>Get under Cazic</td></tr>
+<tr><td>"begone from my presence"</td><td>Get away from Cazic (10 or 15 second versions)</td></tr>
+<tr><td>Fearful Awareness warning</td><td>Get out of his rear 100'</td></tr>
+<tr><td>Quailing Spirit warning</td><td>Get out of his frontal 40' cone</td></tr>
+</tbody></table>
+<div class="call warn"><b>Failing an emote</b> is an 8 million death touch plus a 60' AE DoT on everyone around you. Spread so one failure doesn't take a group with it.</div>`],
+["Morell's Castle: The Awakening","Tier 3c",`<p>Say "advice" to Towerguard Melbur. He ports you to sand, water or forest by name (once mobs are up you have to run to sand).</p>
+<h4>Phase 1: three sleepers within 60 seconds</h4><ul>
+<li><b>Sand (Sandman):</b> caster-heavy. Sandstorm every 40s: big hit, 80% slow, amnesia.</li>
+<li><b>Water (Nyade):</b> mixed. Tidal Wave every 40s: big hit, amnesia, silence.</li>
+<li><b>Forest (Dradir):</b> melee-heavy, best tanks and healers. Dradir's Fury every 20s: big hit, snare, mana drain.</li>
+<li>All 50' targeted AEs, so spread. Hail each sleeping guard close together; no balance needed, but all three die within 60 seconds. One assigned looter per area takes the scepter. Say "tower" to the awakened guard.</li></ul>
+<h4>Phase 2: Xaendar</h4>
+<table class="stack"><thead><tr><th>Debuff</th><th>Cured by</th></tr></thead><tbody>
+<tr><td>Dreams of Darkness</td><td>Dradir's Scepter</td></tr><tr><td>Dreams of Drowning</td><td>Nyade's Scepter</td></tr><tr><td>Dreams of Stifling Sands</td><td>The Sandman's Scepter</td></tr></tbody></table>
+<ul><li>Three random players every 20s; tell the scepter holder, who targets you and clicks.</li>
+<li><b>Searing Vision:</b> "simmering with fiery rage" means he shadowsteps; break line of sight within ~6 seconds.</li>
+<li>Sleepwalkers at ~85% and ~35%: kill them before they reach the puppets.</li>
+<li><b>60–49%:</b> four people climb into armor suits; one snares and kites, three nuke. Only suits and pets damage him. The rest kill four dream devourers.</li></ul>`],
+["Somnium 1: Taking the Tower","Tier 4",`<ul><li>Split into three groups on the green, white and red pads and hail Towerguard Raena. Each group clicks through its maze (mezzable rotdogs block some rooms).</li>
+<li><b>The Executioner must be engaged within 6 minutes</b> of the hail or every living player is death touched. Marked for Death hits six people every 30s; cure within 10 seconds.</li>
+<li>Hail Raena again: this becomes your reset point. Then <b>The Watcher</b> (unmezzable assassin waves at ~75/25%), <b>Master Hemlock</b> (kill his two royal guards first, he grows while they live), and <b>Lawman Rurk</b> (cure Lawman's Blight within 6 seconds or it goes viral). Rurk's death ends it.</li></ul>`],
+["Somnium 2: The Essence of Dreams","Tier 4",`<ul><li>Hail the Herald of Reverie and choose to stay. Kill the <b>Shadow of the Heart</b>; that's the only win condition.</li>
+<li><b>Every mob mezzes with no counters.</b> Only paladin splash, Radiant Cure, Pure Spirit and Purify Soul remove it. Bring paladins.</li>
+<li>Three Shadows of Dreams every 35–45s. Dream Reaver at 50% and Dream Destroyer at 20%: kill, kite or offtank, they don't affect the win.</li>
+<li>Silent Calm is a 40k-per-tick PBAE silence: stay out of 25' unless you're tanking. She heals herself for 100k.</li>
+<li>Idle ~40s resets; ~40 minute timer.</li></ul>`],
+["Somnium 3: Under the Sea","Tier 4",`<ul><li>Say "save" to Mersela. Set up along the south edge.</li>
+<li>Loot the boxes of bait in the southeast (kite the hungry sharks away; they respawn) and feed each to its mob, one at a time:</li></ul>
+<table><thead><tr><th>Bait</th><th>Pulls</th></tr></thead><tbody>
+<tr><td>Pile of Shrimp</td><td>Kraken</td></tr><tr><td>Sack of Bloody Fish Heads</td><td>Hammerhead shark</td></tr><tr><td>Slab of Seal Meat</td><td>Great white shark</td></tr><tr><td>Herring</td><td>Deadly anglerfish</td></tr><tr><td>Tuna</td><td>Hungry regrua</td></tr></tbody></table>
+<ul><li>The fifth death spawns the <b>Deepsea Leviathan</b>. Drown starts a breath meter on everyone, so kill it quickly.</li>
+<li>The breath meter stays after the win: gate, translocate or say "leave" to Mersela, then go back in through Raena.</li></ul>`],
+["Somnium 4: Islands of Sand","Tier 4",`<ul><li>Kill a rooted sand dervish, then <b>move away from where it died</b>: four tornadoes head for that spot and are a death touch.</li>
+<li>"A deadly sandstorm is brewing!" means tornadoes are coming. Five dervishes, then <b>Lord Silifore</b> spawns near the port-up.</li>
+<li>Silifore: heavy melee, roots, slows, curses and frontal and PB AEs. ~30 minute timer with a warning around 11 minutes.</li></ul>`],
+["Somnium 5: Elements of a Dream","Tier 4",`<p>Puzzle event. One solver per room (north, south, west and the center arena); everyone else protects them.</p><ol>
+<li><b>Color guess:</b> solvers step on pads; the Dream Master says how many are right. Deduce each room's color.</li>
+<li><b>Sequence:</b> each room's orb flashes 15 colors; repeat them exactly. Pads must be fully up before you step again. One wrong room fails everyone.</li>
+<li><b>Light grid:</b> 4×4; each step toggles a pad and its neighbors. Solve south, then west, then north.</li>
+<li><b>The Dream Master's avatar:</b> any spell cast on it triggers a targeted AE. Killing organ adds adds damage to the boss.</li></ol>
+<p>In the arena: kill 3% avengers fast; their essences bane-click avengers of another color. Puppets drop Staff of Angry Dreams to hold aggro on avengers that mem blur. Each puzzle phase is timed; a timeout resets the whole event.</p>`],
+["Somnium 6: The Cages of Testing","Tier 4",`<ul><li>Say "begin" to Fabracata. Kill 8–10 casters (two at a time). Pure casters loot <b>Lens of Ire</b>, melee loot <b>Phylactery of Dreams</b>.</li>
+<li><b>Calibo:</b> follow his emotes or eat a ~300k death touch. Hands raised: hide between his legs. Thrown pie: outrun it. Charge target: get clear.</li>
+<li><b>Fabracata:</b> melee ramps over time. Apparitions 2–3 a minute: charm the charming ones with the Phylactery. "Time has come to face your fears" cages 6–7 people, who must kill their own visage. Kill Lord DOUG adds.</li>
+<li>After "Barrier of Insanity" he's rooted inside a ~100k aura: stay at max melee. Kill the living insanities; charm the ageless horrors.</li></ul>`],
+["Somnium 7: Morell Ascendant","Tier 4",`<ul><li>Top floor door. The door vanishes once it starts, so re-entry is campfire or banner only. Say "dread" to Morell Thule.</li>
+<li><b>Phase 1:</b> offtank Morell in the leashed gazebo while six wisps wake one at a time; they don't respawn. DPS him to 50% and he moves northeast.</li>
+<li><b>Phase 2:</b> he's back at full HP with six red wisps that hunt the raid and respawn every ~4 minutes. Kill, kite (stay outside their 200' proc) or mix. Clear a path; trash stays dead. Pulling him off his leash is a big DoT and snare.</li>
+<li>At 20%, click a <b>Staff of Arcane Dispossession</b> on him to finish. Skip it and he may start death touching.</li>
+<li>Enchanter, necro or SK debuffs strip his damage shield.</li></ul>`]
+];
+const RID=[5212,5213,5280,5250,5281,5233,5282,5283,5284,5285,5289,5291,5292,5293,5294,5295,5296,5297];
+document.getElementById('rz').innerHTML=R.map(([t,tier,b],i)=>`<details><summary>${t} <span class="tag">${tier}</span></summary><div class="bd">${b}<p class="tag"><a href="${QU(RID[i])}">Full event walkthrough and loot on Allakhazam</a></p></div></details>`).join('');
+
+// Rank II/III choices per class: [86 Minor, 87 Lesser, 88 Median, 89 Greater, 90 Glowing]
+const SP={
+Bard:[["Aria of Amelioration + Song of Recalcitrance","Aria of the Composer","Lullaby of the Lost","Pulse of Renewal","Rumbling Barrier + Shiverback's Chant of Disease","Silence of the Dreamer"],["Aura of Renewal","Dirge of Dreams","Echo of Renewal","Fatesong of Fergar","Fergar's Chant of Frost","Sionachie's Sympathetic Psalm"],["Alleviating Accelerando","Chorus of Renewal","Lyrin's Psalm of Potency","Sionachie's Spry Sonata","Sotor's Aria","Spinechiller's Chant of Poison"],["Noira's Song of Suffering","Slumber of Sionachie","Voice of Sionachie","War March of Dagda"],["Arcane Chorus","Aura of the Composer + Echo of the Composer","Denon's Dirge of Disruption + Wave of Dreams","Lyrin's Insult","Lyrin's Spiteful Lyric","Lyssa's Lively Crescendo + Sotor's Chant of Flame"]],
+Beastlord:[["Focus of Emiq","Neivr's Aggression + Neivr's Protection","Salve of Sevna","Spinechiller Blood","Tome of Bestial Vivisection","Tome of Respite"],["Tome of Flurry of Claws","Jorra's Mending","Sha's Reprisal","Shiverback Endemic","Spiritual Valor","Wilap's Mending"],["Bolstering Warder","Incomparable Velocity","Promised Wardmending","Sarsez' Bite","Spectral Rampart","Tome of Nature's Fury"],["Frozen Venin","Glacial Lance","Glacial Roar","Growl of the Tiger","Spirit of Kron","Spiritual Enhancement"],["Callous Ferocity + Kron's Maelstrom","Deadlock Jaws","Shout at the Moon","Spellbreaker's Rampart","Tuzil's Feralgia","Tome of Rush"]],
+Berserker:[["Tome of Cleaving Acrimony Discipline","Tome of Overwhelming Frenzy","Tome of Respite","Tome of Tendon Lacerate"],["Tome of Distracting Scream","Tome of Fifth Wind","Tome of Slap in the Face"],["Tome of Blood Axe","Tome of Energetic Axe Throw","Tome of Temple Chop"],["Tome of Avenging Flurry Discipline","Tome of Jarring Slam","Tome of Savage Volley"],["Tome of Axe of Graster","Tome of Fighting Frenzy","Tome of Shared Brutality"]],
+Cleric:[["Annihilate the Undead + Yaulp XI","Appease + Ward of the Earnest","Awecrash + Blessing of Will","Earnest Remedy","Exonerate + Symbol of Ealdun","Vow of Vanquishing + Word of Awakening"],["Hand of Will + Pristine Blood","Divine Fortitude + Rebuke","Earnest Elixir","Reliance","Divine Intercession + Thirteenth Salve","Ward of Retaliation"],["Celestial Intervention","Earnest Light","Promised Resurgence","Rampart of Vie","Reject Corruption + Sound of Fury","Sanctified Ground + Sermon of Censure"],["Devout Hammer of Zeal + Chromarend","Mark of the Devout","Glorious Censure","Shining Rampart","Dissolve Corruption + Purged Blood","Silent Proclamation + Tectonic Shock"],["Armor of the Earnest + Healing Splash","Blood of the Devout + Ealdun's Mark","Hand of Reliance + Frenzied Renewal","Elixir of the Ardent + Fintar's Retort","Celestial Contravention + Rallied Rampart of the Vie","Order of the Earnest + Word of Resurgence"]],
+Druid:[["Spirit of the Relentless","Beast's Beguiling","Cyclonic Hail + Thornspur","Mammoth's Force","Scorching Sunray + Grasp of Ro","Nature's Harmony + Shear of the Stormborn"],["Bracing Breath","Bonebriar Bulwark + Untamed Growth","Timbercore Skin","Benevida","Promised Replenishment","Eyes of the Winter Hawk + Wildfire Aura"],["Annihilate the Divergent + Frostfell Aura","Bonebriar Coat + Remote Sunflare","Daybreak + Reject Corruption","Horde of Scoriae + Winter's Pyre","Skin to Leaves","Survival of the Propitious"],["Gelid Moonbeam + Purged Blood","Polyporous Assault + Summer Prominence","Shell of the Reptile + Chant of the Tae Ew","Sunrise Blessing + Talisman of the Relentless","Sunbrand + Tectonic Shock","Argent Frost"],["Arboreal Absolution + Argent Crystals","Legacy of Bonebriar + Mask of the Arboreal","Adrenaline Blast + Surge of Bonebriars","Lunamelioration + Nature's Incinerating Wrath","Blessing of the Timbercore","Rejuvilation"]],
+Enchanter:[["Baffling Flash","Chromatic Jab + Novak's Animation","Rune of Novak + Spectral Rune","Shield of Dreams","Speed of Novak","Splintered Consciousness"],["Baffle","Baffler's Aura","Bucolic Mind","Chromarcana + Clamor of Tashan","Deception","Runic Gleam Aura + Subjugating Aura"],["Aegis of Zykean + Bucolic Aura","Constrict + Spectral Assault","Curtailing Helix","Forethought","Chaotic Baffling + Mana Reiteration","Serenity"],["Baffling Constriction","Color Clash","Dizzying Helix + Echo of Subjugation","Legion of Zykean + Manastorm","Serene Wave","Brimstone Brawn + Twilight Rune"],["Hastening of Novak + Mind Helix","Mana Reiteration Aura + Polyspectral Rune","Mindblade + Subjugate","Soporific Stare + Spectral Unity","Tears of Zykean + Ward of Bafflement","Voice of Forethought"]],
+Magician:[["Malosene","Shield of Dreams","Bolt of Rhyolite","Burnout IX","Strike of Sand","Dreamfire Coat"],["Clash of Many","Beam of Rhyolite + Rain of Rhyolite","Cognitive Guardian","Shock of Ethereal Steel","Splash of Lava","Wand of Spectral Transvergence"],["Annihilate the Divergent","Promised Wardmending","Blazing Sands","Beam of Daggers + Blazing Skin","Renewal of Volark","Tellurian Stance"],["Burning Veil","Chaotic Blessing","Circle of Dreamfire","Iceflame Ward","Grant Glacial Paradox","Rain of Daggers + Scalding Winds"],["Fickle Flare + Mass Spectral Transvergence","Gather Potential","Ruinous Servant","Spear of Magma","Spectral Symbiosis + Voracious Flames","Tellurian Bodyguard + Surge of Shadowflares"]],
+Monk:[["Tome of Respite","Tome of Dreamwalker's Synergy","Tome of Phantasmal Apparition"],["Tome of Cloud of Fists","Tome of Fifth Wind"],["Tome of Echo of Confusion","Tome of Ironfist Discipline"],["Tome of Jab Through","Tome of Void Body","Tome of Six-Step Pattern"],["Tome of Heel of Kai","Tome of Deny Death","Tome of Five Breaths","Tome of Intercepting Fist"]],
+Necromancer:[["Blighted Venin","Burlabis' Swift Venom","Divert Essence","Dunkelnacht Orb","Folasar's Decay","Shield of Dreams"],["Arachne's Grasp","Bonestitch Manikin","Demise","Fetidity","Cascading Deathshield + Scent of Doom","Ninavero's Swift Deconstruction + Sigil of the Moribund"],["Bestow Unlife + Dismay","Gelid Mending + Tenak's Flashblaze","Grimskin","Pyre of the Bereft","Soulbound Manacles","Sphere of Blight"],["Arachne's Pallid Haze + Rilfed's Swift Sickness","Necrotic Boils + Scapegoat","Darkside","Pyre of Nos","Tenuous Darkness + Thought Flay","Thoughtburn"],["Arachne's Command + Call Skeleton Crush","Blistering Shadow + Energize Ally","Ninavero's Swift Lifedraw + Splirt","Argendev's Venom","Scorch Bones","Compel for Blood"]],
+Paladin:[["Tome of Respite","Earnest Purity + Propitiate","Earnest Touch","Earnest Force","Cleanse + Elegy","Annihilate the Undead + Mark of the Pure"],["Confrontation for Honor","Crush of Marr","Denouncement","Joyous Light","Lesson of Repentance","Symbol of Jyleel"],["Armor of Implacable Faith","Burst of Daybreak + Earnest Cleansing","Tome of Armor of Courage","Tome of Defy","Tome of Exalted Mantle","Tome of Righteous Indignation"],["Brell's Tellurian Rampart","Mark of the Defender","Penitence","Stubborn Stance","Wave of Penitence"],["Aurora of Daybreak","Crush of Repentance + Earnest Fury","Force of Marr + Protective Devotion","Glorious Exoneration","Preservation of Marr","Tome of Pureforge Discipline","Oathbound Keeper"]],
+Ranger:[["Called Shots","Drifting Cloud","Scarab Swarm","Shield of Nettlespikes","Purefont","Tome of Respite"],["Cloak of Quills","Tome of Jolting Hook Kicks","Jolting Edges","Strength of the Thicket Stalker","Biting Wind"],["Burning Ash","Heartrend + Swarm of Hornets","Lingering Cloud + Quillcoat","Lucid Balm","Roar of the Predator","Stalker's Vigor"],["Desperate Deluge","Devastating Edges","Eyes of the Wolf","Fusillade of Arrows","Mottlecoat","Summer's Storm"],["Blusterbolt + Heartslice","Crackling Edges + Infuriating Shot","Protection of the Vale","Tome of Bullseye Discipline + Invigorated by the Hunt","Tempest of Arrows","Focused Tempest of Arrows"]],
+Rogue:[["Tome of Assail","Tome of Blinding Glare","Tome of Easy Mark","Tome of Respite"],["Tome of Fifth Wind","Tome of Jugular Sever","Tome of Weapon Affiliation"],["Tome of Instruction in Toxicity","Tome of Vigorous Dagger-Strike","Tome of Wound"],["Tome of Fleet-Footed Discipline","Tome of Misdirection","Tome of Pinpoint Flaws"],["Tome of Battery","Tome of Daggerswipe","Tome of Reckless Escape","Tome of Smokeshroud"]],
+Shadowknight:[["Amygdalan Horror","Banshee Skin","Bond of Malthiasiss","Malthiasiss's Bite","Terror of Rerekalen","Tome of Respite"],["Blood of Malthiasiss","Confrontation for Power","Despairing Darkness","Plague of Igrum","Shroud of the Plagueborn"],["Gift of Dyalgem","Gixblat's Covenant","Minion of Fear","Repulsive Sacrifice + Tome of Defy","Tome of Gorgon Carapace","Tome of Gorgon Mantle"],["Call of Dusk","Drape of Fear","Gorgon Spear","Insidious Blight","Loathing","Stubborn Stance"],["Curse of Enfeeblement + Tome of Last Breath","Dire Accusation","Dire Restriction","Gorgon Skin","Touch of Dyalgem","Touch of Iglum"]],
+Shaman:[["Breath of the Shiverback","Spinechiller's Spear of Venom","Spirit of the Relentless","Talisman of the Tiger","Unity of the Soul","Untamed Growth"],["Malosene","Feralescense","Lethargy","Nargul's Malady","Qirik's Recourse","Shakare's Drowse + Wurt's Faithful"],["Ancestral Covenant","Ascendant's Intervention","Bite of the Blightwolf + Kralbor's Pandemic","Halcyon Gust","Mending Counterbias","Qirik's Mending"],["Chant of the Tae Ew","Talisman of the Relentless","Hex","Ice Floe","Nectar of Torment + Undaleen's Venom","Wind of Malisene"],["Blood of Corbeth + Frozen Gift","Pack of Wurt + Penumbra of Renewal","Reckless Mending + Splash of Glyphdust","Spinechiller Blood","Talisman of Soul's Unity","Ward of Recovery"]],
+Warrior:[["Tome of Armor of Phantasmic Runes","Tome of Bazu Roar","Tome of Respite"],["Tome of Fifth Wind","Tome of Flash of Anger","Tome of Weapon Affiliation"],["Tome of Rallying Roar","Tome of Strategic Strike"],["Tome of Forceful Attraction","Tome of Jab Through","Tome of Wheeling Blades"],["Tome of Field Outfitter","Tome of Knuckle Snap","Tome of Scoff","Tome of Staunch Defense"]],
+Wizard:[["Wildmana Barrage","Glacial Lure","Corona Beam + Tears of Flame","Concussive Burst","Aegis of Lithara + Fire Vortex","Shield of Dreams"],["Brainfreeze","Cloudburst Storm","Glacial Pillar","Leap of Corposantum","Ring of Fire","Soothing Harvest"],["Dermis of the Crystalwing + Murkmist Guard","Beam of Permafrost + Flamelure","Freezing Snap","Lightning Helix","Lightning Surge","Mana Vortex"],["Blazing Pillar + FlashPyre","Chaos Char + Magmatic Downpour","Crystalwing Carapace + Denunciation of Havoc","Ethereal Glaciation","Glacial Cascade","Lithara's Pyroblade"],["Ethereal Inferno","Ice Vortex + Splash of Rhyolite","Glacial Claw + Lithara's Fire","Maelstrom of Mana + Self-Annihilation","Telakama","Hail Torrent + Thricewoven Electricity"]]
+};
+const FR=[["Minor",86,5115,5137],["Lesser",87,5116,5138],["Median",88,5117,5139],["Greater",89,5118,5140],["Glowing",90,5119,5141]];
+const cls=document.getElementById('cls'),spb=document.querySelector('#sp tbody');
+let cur='Paladin';try{const s=localStorage.getItem('hotClass');if(SP[s])cur=s}catch(e){}
+const drawSp=()=>{cls.innerHTML=Object.keys(SP).map(c=>`<button type="button" role="tab" aria-selected="${c===cur}" data-c="${c}">${c}</button>`).join('');
+spb.innerHTML=SP[cur].map((l,i)=>{const f=FR[i];return `<tr><td class="n">${f[1]}</td><td>${f[0]}<br><span class="tag"><a href="${QU(f[2])}">Rk. II page</a> · <a href="${QU(f[3])}">Rk. III page</a></span></td><td><ul>${l.map(s=>`<li>${esc(s).replace(/ \+ /g,' <b>+</b> ')}</li>`).join('')}</ul></td></tr>`}).join('')};
+cls.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('hotClass',cur)}catch(e){}drawSp()});
+drawSp();
+
+const ids=['start','zones','quests','raids','gear','spells','resources'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'start';for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===id);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id)};
+addEventListener('hashchange',()=>{show();document.querySelector('nav').scrollIntoView({block:'start'})});show();
+}
+</script>
+</body>
+</html>

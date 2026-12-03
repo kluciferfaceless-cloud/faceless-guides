@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faceless: Veil of Alaris</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a guild's war-room field manual, confident and plain-spoken
+   IDEA: a carved stone guidebook lit by the Faceless forge-portal
+   PICTURE: the FACELESS wordmark hero, then tier ladder and zone map
+   COLOUR and TYPE: charcoal stone, molten red-orange accent, tier colours muted; Cinzel + Source Sans 3
+   LAYOUT: sticky section nav, one section per hash view, tables and callouts */
+:root{color-scheme:dark;--bg:#100a0a;--bg2:#1a1211;--card:#221817;--line:#3a2a27;--ink:#efe6e2;--mute:#b3a39d;--acc:#ff5a26;--acc2:#e8401c;
+--t1:#4cbf6e;--t2:#8fb0e0;--t3:#a77bd6;--t4:#e5484d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}a:hover{color:#ff8a5c}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px);color:#fff}
+h3{font-size:21px;color:#ffd2c2;margin-top:1.6em}
+p{max-width:70ch}
+.hero{position:relative;min-height:min(62vh,560px);background:#000 url(img/hero.jpg) center/cover;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--bg))}
+.hero .in{position:relative;z-index:1;padding:0 max(5vw,16px) 28px;max-width:1240px;margin:0 auto;width:100%}
+.hero p{font-size:19px;color:#f4d8cc;margin:0}
+.hero h1{font-size:clamp(30px,4.6vw,52px);color:#fff;text-shadow:0 2px 18px #000}
+nav{position:sticky;top:0;z-index:5;background:rgba(16,10,10,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:#fff;background:var(--card)}nav a.on{color:#fff;background:var(--acc2)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section{display:none}section.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:17px;color:#fff}
+.card p{margin:0;color:var(--mute)}
+.call{background:linear-gradient(90deg,rgba(232,64,28,.18),rgba(232,64,28,.04));border:1px solid #6b2a1c;border-radius:12px;padding:14px 18px;margin:18px 0}
+.call b{color:#ffb39a}
+.warn{background:rgba(229,72,77,.1);border-color:#7a2a2d}
+.unc{display:inline-block;font-size:13px;color:#ffd27a;border:1px solid #6b5420;border-radius:6px;padding:0 6px;margin-left:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;background:var(--bg2);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#2a1c1a;color:#ffd2c2;font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tier{font-weight:700;white-space:nowrap}.T1{color:var(--t1)}.T2{color:var(--t2)}.T3{color:var(--t3)}.T4{color:var(--t4)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:18px 0}
+.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px}
+.step b{display:block;font-family:Cinzel,serif;color:#fff}.step span{color:var(--mute);font-size:15px}
+figure{margin:18px 0;background:#fff;border-radius:12px;padding:12px}figure img{width:100%;height:auto;display:block}
+figcaption{color:#333;font-size:14px;padding-top:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+summary{cursor:pointer;padding:14px 18px;font-family:Cinzel,serif;font-size:19px;color:#fff;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc)}details[open] summary::after{content:"–"}
+details .bd{padding:0 18px 16px}
+details ul,details ol{margin:.3em 0 1em;padding-left:1.3em}li{margin:.2em 0}
+.tag{font-family:"Source Sans 3",sans-serif;font-size:14px;color:var(--mute);font-weight:600}
+pre{background:#0b0707;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;margin:0}
+.code{position:relative;margin:10px 0 18px}.code button{position:absolute;top:8px;right:8px;background:var(--acc2);color:#fff;border:0;border-radius:6px;padding:8px 12px;font:600 14px "Source Sans 3";cursor:pointer;min-height:36px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px);text-align:center}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero"><div class="in">
+<h1>Veil of Alaris Field Guide</h1>
+<p>How Faceless approaches VoA on TLP: flagging, Alaran, gear and every raid, kept high level.</p>
+</div></header>
+
+<nav><div class="scroll" id="nav">
+<a href="#start">Start here</a><a href="#zones">Zones</a><a href="#alaran">Alaran</a><a href="#quests">Progression</a><a href="#raids">Raids</a><a href="#gear">Gear</a><a href="#spells">Spells</a><a href="#resources">Resources</a>
+</div></nav>
+
+<main>
+<!-- START -->
+<section id="start">
+<h2>This is not a one-weekend expansion</h2>
+<p>VoA flags with a book, not with keys. Every raid win has to be clicked into your book, and every raid in a tier has to be cleared twice before the next tier opens. Even a guild racing it should expect about three weeks to reach the Sepulcher.</p>
+<div class="call"><b>Rule one:</b> after your first VoA raid win you receive a <b>Record of Tales</b>. Keep it on you forever and <b>use it after every win</b>, within 30 minutes. No click, no credit. Only 54 players are credited per raid.</div>
+
+<h3>The book ladder (TLP)</h3>
+<p>One click per raid win. Clear every raid in the tier twice to evolve the book.</p>
+<div class="ladder">
+<div class="step" style="--c:var(--t1)"><b>Record of Tales</b><span>Tier 1. Argath ×2 (2 clicks)</span></div>
+<div class="step" style="--c:var(--t2)"><b>Record of Stories</b><span>Opens Tier 2. Valley ×2 + Sarith ×2 (4)</span></div>
+<div class="step" style="--c:var(--t3)"><b>Record of Lore</b><span>Opens Tier 3. Beasts', Rubak, Resplendent ×2 (6)</span></div>
+<div class="step" style="--c:var(--t4)"><b>Record of Fables</b><span>Opens Tier 4. Pillars, Windsong, Bronze ×2 (6)</span></div>
+<div class="step" style="--c:var(--acc)"><b>Record of Legends</b><span>Opens the Sepulcher. Book no longer needed.</span></div>
+</div>
+<p class="tag">18 raid wins to reach the Sepulcher. Allakhazam lists higher counts; those are live-server values. The 85/15 rule applies: you can enter if 85% of the raid is flagged.</p>
+
+<h3>Your first week, in order</h3>
+<div class="grid">
+<div class="card"><h4>1. Get to Argath</h4><p>Airship from southeast Steamfont, or the guild hall portal.</p></div>
+<div class="card"><h4>2. Start Alaran</h4><p>Five kill tasks, then one six-task chain (Argath or Valley). Aim for 71.</p></div>
+<div class="card"><h4>3. Buy and scribe spells</h4><p>Rk. I near the Argath zone-in, Rk. II and III from The Sklyg in Beasts' Domain.</p></div>
+<div class="card"><h4>4. Get your Tears of Alaris</h4><p>Ammo/charm/face slot, +5% Defense when evolved. Every class wants one.</p></div>
+</div>
+
+<h3>The 14 raids</h3>
+<table class="stack"><thead><tr><th>Tier</th><th>Zone</th><th>Raid</th><th>Request needs</th></tr></thead><tbody>
+<tr><td class="tier T1">Tier 1</td><td>Argath</td><td>Illdaera's Vengeance</td><td>Alaran 10</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>Valley of Lunanyn</td><td>The Herald of Oratory</td><td>Record of Stories, Alaran 70</td></tr>
+<tr><td class="tier T2">Tier 2</td><td>Sarith</td><td>The Defeat of Prexus</td><td>Record of Stories, Alaran 70</td></tr>
+<tr><td class="tier T3">Tier 3</td><td>Beasts' Domain</td><td>King of the Beasts</td><td>Record of Lore, Alaran 73</td></tr>
+<tr><td class="tier T3">Tier 3</td><td>Rubak Oseka</td><td>Time and Tides</td><td>Record of Lore, Alaran 73</td></tr>
+<tr><td class="tier T3">Tier 3</td><td>Resplendent Temple</td><td>Two Sides of the Stone</td><td>Record of Lore, Alaran 73</td></tr>
+<tr><td class="tier T4">Tier 4</td><td>Pillars of Alra</td><td>Unearthing Alra</td><td>Record of Fables, Alaran 81</td></tr>
+<tr><td class="tier T4">Tier 4</td><td>Windsong Sanctuary</td><td>The Cacophony of Power</td><td>Record of Fables, Alaran 81</td></tr>
+<tr><td class="tier T4">Tier 4</td><td>Erillion, City of Bronze</td><td>The Order of Three</td><td>Record of Fables, Alaran 81</td></tr>
+<tr><td class="tier T4">Sepulcher</td><td>West</td><td>Two Faces, One Vision · Raising the Dead</td><td>Record of Legends, Alaran 88</td></tr>
+<tr><td class="tier T4">Sepulcher</td><td>East (Fallen)</td><td>Fumerak the Quintessence</td><td>Record of Legends, Alaran 88</td></tr>
+<tr><td class="tier T4">Sepulcher</td><td>Order (Awakened)</td><td>Cacophony of Oratory · The Triune God</td><td>Record of Legends, Alaran 88</td></tr>
+</tbody></table>
+<p class="tag">Each zone raid also needs that zone's partisan chain and Hero missions done (see Progression). Alaran minimums are for requesting the raid.</p>
+</section>
+
+<!-- ZONES -->
+<section id="zones">
+<h2>Zones and getting around</h2>
+<p>All twelve zones are open from day one; there is no group flagging to enter them. Border colour is the tier, ★ marks zones you can port to.</p>
+<figure><img src="img/zonemap.png" alt="VoA zone connections colour-coded by tier, with port zones starred"><figcaption>Zone connections by tier. ★ = port destination.</figcaption></figure>
+<table class="stack"><thead><tr><th>Zone</th><th>Tier</th><th>What's there</th></tr></thead><tbody>
+<tr><td>Argath ★</td><td class="tier T1">1</td><td>Guild hall portal, Rk. I spell vendors, armor vendors Yaun and Kelur</td></tr>
+<tr><td>Valley of Lunanyn</td><td class="tier T1">1 group / 2 raid</td><td>Herald of Oratory raid</td></tr>
+<tr><td>Beasts' Domain ★</td><td class="tier T3">3</td><td>Druid port. The Sklyg (Rk. II/III spells) down the steps from Argath, about 540, 1150, 10</td></tr>
+<tr><td>Sarith ★</td><td class="tier T2">2</td><td>Wizard port. Tier 2 currency vendor Riallion Cassand (70, -815, -6, dock building)</td></tr>
+<tr><td>Rubak Oseka</td><td class="tier T3">3</td><td>Time and Tides raid</td></tr>
+<tr><td>Resplendent Temple</td><td class="tier T3">3</td><td>Tier 3 currency vendor Olgor the Finder (2350, -315, -200, east cave entrance). Safest route to the raid is through Pillars.</td></tr>
+<tr><td>Erillion, City of Bronze</td><td class="tier T4">4</td><td>Tier 4 currency vendor Sholano (300, 1325, 2, outside the front gate). Leads to the Sepulcher.</td></tr>
+<tr><td>Pillars of Alra ★</td><td class="tier T4">4</td><td>Port spells. Connects to Windsong Sanctuary.</td></tr>
+<tr><td>Windsong Sanctuary</td><td class="tier T4">4</td><td>The Cacophony of Power raid</td></tr>
+<tr><td>Sepulcher of Order (East/West)</td><td class="tier T4">4</td><td>Final raids, through City of Bronze</td></tr>
+</tbody></table>
+</section>
+
+<!-- ALARAN -->
+<section id="alaran">
+<h2>Alaran: the real flag</h2>
+<p>Alaran is a language skill from 0 to 100 (105 if you did the prelaunch Baga's Stand mission). It goes up from completing tasks, and it gates your Rk. II and III spells, class AAs, Tier 3 and 4 armor templates and raid requests. Some raids also use Alaran emotes, so higher is better.</p>
+<div class="two">
+<figure><img src="img/alaran.png" alt="Pie chart of Alaran skill ranges by zone"><figcaption>Where your Alaran comes from.</figcaption></figure>
+<div>
+<table><thead><tr><th>Skill</th><th>Earned in</th></tr></thead><tbody>
+<tr><td class="n">0–70</td><td>Argath or Valley of Lunanyn</td></tr>
+<tr><td class="n">70–75</td><td>Sarith</td></tr>
+<tr><td class="n">75–78</td><td>Rubak Oseka</td></tr>
+<tr><td class="n">78–81</td><td>Beasts' Domain</td></tr>
+<tr><td class="n">81–85</td><td>Resplendent Temple</td></tr>
+<tr><td class="n">85–88</td><td>City of Bronze</td></tr>
+<tr><td class="n">88–92</td><td>Pillars of Alra</td></tr>
+<tr><td class="n">92–96</td><td>Windsong</td></tr>
+<tr><td class="n">96–100</td><td>Sepulcher</td></tr>
+</tbody></table>
+</div></div>
+<div class="call"><b>Fastest path to 71:</b> five kill tasks in Argath or Lunanyn (+2 each), then one six-task partisan chain, either Argath or Valley, not both. 71 unlocks every spell and AA. After 70, whole zones give only a few points each.</div>
+<h3>Checkpoints</h3>
+<table class="stack"><thead><tr><th>Skill</th><th>Unlocks</th></tr></thead><tbody>
+<tr><td class="n">10</td><td>Tier 1 missions</td></tr>
+<tr><td class="n">25</td><td>Rk. II level 92–93 · Rk. III level 91 · basic Rk. I 94–95 · uncommon Rk. I to 93</td></tr>
+<tr><td class="n">50</td><td>Rk. II level 94–95 · Rk. III level 92–93 · uncommon Rk. I 94–95</td></tr>
+<tr><td class="n">70</td><td>Request Tier 2 raids</td></tr>
+<tr><td class="n">71</td><td>Rk. III level 94–95 · Tier 3 armor templates · all spells and AAs</td></tr>
+<tr><td class="n">73</td><td>Request Tier 3 raids</td></tr>
+<tr><td class="n">81</td><td>Request Tier 4 raids</td></tr>
+<tr><td class="n">88</td><td>Request Sepulcher raids</td></tr>
+<tr><td class="n">90</td><td>Tier 4 armor templates</td></tr>
+</tbody></table>
+<p class="tag">You need Alaran to combine dropped armor, not to buy armor with raid currency. Explainer: <a href="https://www.youtube.com/watch?v=6k_CddUpRlU">community video on Alaran</a>.</p>
+</section>
+
+<!-- QUESTS -->
+<section id="quests">
+<h2>Group progression by zone</h2>
+<p>Run the Partisan line in order; it raises Alaran and ends in the Hero missions that unlock each zone's raid. Mercenary tasks are optional side work, good for extra Alaran and drops. Phrase is what you say to the quest giver. S = solo, G = group.</p>
+<div id="qz"></div>
+</section>
+
+<!-- RAIDS -->
+<section id="raids">
+<h2>Raid strategies</h2>
+<p>High-level strats from Faceless and Jalar. Read the overview, know your job, and watch emotes. Items marked <span class="unc">unconfirmed</span> need checking on your next kill.</p>
+<div id="rz"></div>
+</section>
+
+<!-- GEAR -->
+<section id="gear">
+<h2>Gear and loot</h2>
+<h3>Visible armor</h3>
+<p>Every piece is built in a <b>Reliquary of Refinement</b> (sold by Yaun, Argath, about 140, 300, 5). Wraps are slot-specific drops, Adorning Agents are class-specific, templates are slot-specific.</p>
+<div class="grid">
+<div class="card"><h4>Tier 1</h4><p>Wrap + Adorning Agent + Osmium (chain/plate) or Fantastic (silk/leather) template, both tradeskilled.</p></div>
+<div class="card"><h4>Tier 2–4 upgrade</h4><p>New wrap + your previous tier piece. No agent or template needed.</p></div>
+<div class="card"><h4>Tier 2–4 from scratch</h4><p>Wrap + Adorning Agent + Unadorned template: Plain (Yaun, ~10.5k), Detailed (Kelur, ~13k, Alaran 71), Sophisticated (Kelur, ~16k, Alaran 90).</p></div>
+</div>
+<table class="stack"><thead><tr><th>Tier</th><th>Group wrap</th><th>Raid wrap</th><th class="n">Group HP/mana/end</th><th class="n">Raid HP/mana/end</th></tr></thead><tbody>
+<tr><td class="tier T1">1</td><td>Rustic … of Argath</td><td>Modest … of Ildaera</td><td class="n">1450</td><td class="n">2000</td></tr>
+<tr><td class="tier T2">2</td><td>Formal … of Lunanyn</td><td>Elegant … of Oseka</td><td class="n">1600</td><td class="n">2250</td></tr>
+<tr><td class="tier T3">3</td><td>Embellished … of Kolos</td><td>Stately … of Ladrys</td><td class="n">1750</td><td class="n">2500</td></tr>
+<tr><td class="tier T4">4</td><td>Grandiose … of Alra</td><td>Ostentatious … of Ryken</td><td class="n">2000</td><td class="n">2700</td></tr>
+</tbody></table>
+<table><thead><tr><th>Adorning Agent (Yaun)</th><th>Classes</th></tr></thead><tbody>
+<tr><td>Consort</td><td>Beastlord, Magician</td></tr><tr><td>Dedicant</td><td>Cleric, Shaman</td></tr>
+<tr><td>Dream</td><td>Bard, Enchanter</td></tr><tr><td>Druadic</td><td>Druid, Ranger</td></tr>
+<tr><td>Intensity</td><td>Berserker, Wizard</td></tr><tr><td>Martialism</td><td>Rogue, Warrior</td></tr>
+<tr><td>Necrotic</td><td>Necromancer, Shadowknight</td></tr><tr><td>Purification</td><td>Monk, Paladin</td></tr>
+</tbody></table>
+<p class="tag">Shadowknights, shamans, necromancers and beastlords can change the focus on one wrist piece by combining it in a Reliquary.</p>
+
+<h3>Raid currency</h3>
+<table class="stack"><thead><tr><th>Currency</th><th>Tier</th><th>Per win</th><th>Vendor</th></tr></thead><tbody>
+<tr><td>Rebellion Chit</td><td class="tier T2">2</td><td>10 each</td><td>Riallion Cassand, Sarith</td></tr>
+<tr><td>Diamond Coin</td><td class="tier T3">3</td><td>10 each</td><td>Olgor the Finder, Resplendent Temple</td></tr>
+<tr><td>Bronze Fiat</td><td class="tier T4">4</td><td>10 each</td><td>Sholano, City of Bronze</td></tr>
+</tbody></table>
+<p>Currency buys spell runes, armor templates, and visible and non-visible gear. A raid's items unlock at the vendor once you have beaten that raid. Tier 1 has no currency. Currency is tradeable under FV rules.</p>
+
+<h3>The Tears of Alaris</h3>
+<div class="call"><b>Every class should get one. Tanks: top priority.</b> Charm, face or ammo slot. Evolves over 20 stages to <b>+5% Defense skill mod</b>. The other listed stats don't work; the skill mod does.</div>
+<ul>
+<li><b>Get it:</b> random drop, guaranteed from <a href="https://everquest.allakhazam.com/db/quest.html?quest=5481">Pillars #1: The First Pilgrimage</a>.</li>
+<li><b>Level it:</b> wear it and kill Alarans.</li>
+<li><b>Fragments of Legendary Alaran History</b> drop and add a chunk to the current stage. <b>Save them for late stages:</b> early stages fly by from kills, late stages are a long grind where even 5% saves real time.</li>
+<li>At stage 20 it can convert to a type 3 augment. Zone after it evolves or the Convert button won't show.</li>
+</ul>
+<p class="tag"><a href="https://everquest.allakhazam.com/db/item.html?item=100107">Item page on Allakhazam</a></p>
+</section>
+
+<!-- SPELLS -->
+<section id="spells">
+<h2>Spells and ranks</h2>
+<table class="stack"><thead><tr><th>Rank</th><th>Where</th><th>Alaran</th><th>Tradeable (FV)</th></tr></thead><tbody>
+<tr><td>Rk. I</td><td>Vendors near the Argath zone-in</td><td>Basic to 93: none; 94–95: 25. Uncommon to 93: 25; 94–95: 50</td><td>No</td></tr>
+<tr><td>Rk. II</td><td>Turn in an <b>Alaran Cantrip</b> to The Sklyg, Beasts' Domain</td><td>91: none · 92–93: 25 · 94–95: 50</td><td>Cantrips and spells: yes</td></tr>
+<tr><td>Rk. III</td><td>Turn in an <b>Alaran Periapt</b> (raid drop) to The Sklyg</td><td>91: 25 · 92–93: 50 · 94–95: 71</td><td>Periapts yes, spells no</td></tr>
+</tbody></table>
+<div class="call"><b>Tip:</b> for Rk. III, target The Sklyg and say <b>"periapt"</b>. A plain hail only opens the Rk. II window.</div>
+<p>Cantrips and periapts come in Minor (91), Lesser (92), Median (93), Greater (94) and Glowing (95). Cantrips drop in every VoA zone and from some missions. Spell aug type 3 gems are tradeable.</p>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+<h2>Resources</h2>
+<div class="grid">
+<div class="card"><h4><a href="https://everquest.allakhazam.com/wiki/EQ:Progression_Through_Veil_of_Alaris">Allakhazam VoA guides</a></h4><p>Rasper Helpdesk's progression, raiding and armor guides.</p></div>
+<div class="card"><h4><a href="https://voa.eqresource.com/">EQResource VoA</a></h4><p>Spells, gear overview and the Alaran language guide.</p></div>
+<div class="card"><h4><a href="https://www.eqfreelance.net/flags/voa/voa_how.php">EQ Freelance flagging</a></h4><p>How the Record of Tales works, plus a flag tracker.</p></div>
+<div class="card"><h4><a href="https://www.youtube.com/watch?v=6k_CddUpRlU">Alaran video</a></h4><p>A community explainer on the language.</p></div>
+</div>
+<p class="tag">Strategies by Faceless and Jalar. Facts checked against Allakhazam, EQResource and EQ Freelance; written in our own words.</p>
+</section>
+</main>
+<footer><a href="../">All Faceless guides</a> · Faceless · Mischief &amp; Teek · Veil of Alaris field guide</footer>
+
+<script>
+{
+const Z=[
+["Valley of Lunanyn",[["Aedros","S","Partisan","convince","Lunanyn #5: The Memory Remains",1],["Aedros","G","Hero","ready","Into the Abyss",2],["Zarbak","G","Hero","few","The Herald of Oratory",3,"Raid prerequisite"]]],
+["Sarith",[["Captain Lonz Duran","S","Partisan","a mess","Captain's Orders",1],["Commander Marrien Kavus","S","Partisan","acting","Unforgivable Betrayal",1],["Governor Parrin Wenst","S","Partisan","help","Sarith #1: The Governor's Plot",1],["Chef Rolland","S","Mercenary","list","A Meal for the Rebels",1],["Chef Rolland","S","Mercenary","use my hand","Pots and Pans Fighter",1],["Kayquon","S","Mercenary","clear the path","Clearing the Path - Entrance",1],["Kayquon","S","Mercenary","take out","Clearing the Path - Guardsmen",1],["Fisherman Ludwigvon","S","Mercenary","use some help","Sharks in the Water",1],["Rebel Leader Ain Kavus","G","Partisan","Governor Wenst","Sarith #2: Rescue Ranger",2],["Guard Captain Naraind Reles","G","Partisan","only chance","Sarith #3: Aid for Sarith",3],["Rebel Leader Ain Kavus","G","Hero","operation","Rebel Assault",4],["Governor Parrin Wenst","G","Hero","mission","The Defeat of Prexus",5,"Raid prerequisite"]]],
+["Rubak Oseka",[["Solphius Kelprunner","G","Partisan","help","Rubak #1: Oseka's Knowledge",1],["Renarra","S","Mercenary","help (choose)","Diminishing the Temple (Alarans, Hadal, Ophidians, Priests and Acolytes, Zealots)",1],["Solphius Kelprunner","G","Partisan","hail","Rubak #2: Sacred Relics",2],["Solphius Kelprunner","G","Partisan","hail","Rubak #3: Tides of Change",3],["Aquarn the Titalmaster","G","Partisan","up to it","Rubak #4: The Key to Freedom",4],["Tiljin of the Deep","G","Partisan","help","Rubak #5: Begin the Offensive",5],["General Serobi","G","Hero","move","Assault the Tower",6],["General Serobi","G","Hero","travel","Time and Tides",7,"Raid"]]],
+["Beasts' Domain",[["Braxi Keeper Yubai","S","Partisan","investigate","Braxi Trouble",1],["Mea Treg","S","Partisan","willing","Beasts' Domain #1: Beasts for the Stew",1],["Hunter Bindani","S","Mercenary","help","Hunters' Bounty",1],["Yurv","S","Mercenary","hunting","Eewww!",1],["Blackwort","S","Mercenary","fight them off","At the Water's Edge",1],["Yahnoa","S","Mercenary","pile of wyvern corpses","Mass Extinction - The Hard Way!",1],["a tame braxi","S","Mercenary","help","The Hunter Becomes the Hunted",1],["Mea Treg","G","Partisan","find","Beasts' Domain #2: A Question of Integrity",2],["Mea Treg","S","Partisan","help","Beasts' Domain #3: Message of Faith",3],["Mea Treg","S","Partisan","willing to die","Beasts' Domain #4: Trial of the Beast",4],["Etani Treg","G","Partisan","speak to them","Beasts' Domain #5: One to Lead Them",5,"Needs a ground spawn from Sarith"],["Captain Portencia","G","Hero","get","Pups of War",6],["Kalda Treg","G","Hero","a small group","King of the Beasts",7,"Raid"]]],
+["Resplendent Temple",[["Vaericus the Vainglorious (above)","S","Mercenary","eliminate (choose)","An End to Perfection / Purging the Impure / Beautiful Corpses",1],["Diviner Url (caves)","S","Mercenary","entrails","Piq`a - BOO!",1],["Perfectionist Naerys (caves)","S","Mercenary","help","Taking Out the Trash",1],["Udgar the Brave (caves)","S","Partisan","side","Death to Clan Piq`a!",1],["Hoarder Paoliq (caves)","S","Partisan","in","Death to Clan Ulork!",1],["Plann (caves)","S","Partisan","help","Plannty of Tricks",1],["Nadja Irespine (above)","S","Partisan","prove","Resplendent #1: The Light Within",2],["Chancellor Corcelia (above)","S","Partisan","leaders","Resplendent #2: An Initiate's Task",3],["Chancellor Corcelia (above)","S","Partisan","dispose","Resplendent #3: At Your Disposal",4],["Reklor Irespine","G","Hero","depths","Secrets of the Stones",5],["Reklor Irespine","G","Hero","able","Two Sides of the Stone",6,"Raid"]]],
+["Pillars of Alra",[["Shrine, middle of zone","S","Partisan","approach","Pillars #1: The First Pilgrimage",1,"Tears of Alaris"],["Selulian of Melretia","G","Partisan","take this scroll","Pillars #2a: The Word of Melretia",2],["Il'Rator of Anriella","G","Partisan","errand","Pillars #2b: The Word of Anriella",3],["Wrakt of Fal'Kaa","G","Partisan","willing to reveal the truth","Pillars #2c: The Word of Fal`Kaa",4],["Il'Nendale of Erion","G","Partisan","assist","Pillars #2d: The Word of Erion",5],["an apparition","S","Partisan","pillars","Pillars #3: Crisis of Faith",6],["","G","Hero","","The Truth",7],["Daeas","S","Mercenary","help","A Snake in the Grass",""],["Aeyen","S","Mercenary","headache","Blazing Trails",""],["Havra","S","Mercenary","favor","Innocent as a Tiger",""],["Assistant Shadowward Mysth","S","Mercenary","it","Rising Through the Ranks",""],["Natureward Kolthei","S","Mercenary","helping","Sitting Drakes",""]]],
+["Windsong Sanctuary",[["a distraught worshipper","S","Mercenary","kill","Flat Lute",1],["Kiroptik","S","Mercenary","kill","Going Native",1],["Clusterchord","S","Mercenary","use","In Perfect Harmony",1],["Hykast the Tone-deaf","S","Mercenary","aid","Preaching to the Choir",1],["Cacophony of sound","S","Mercenary","help","Raising a Ruckus",1],["Wasinai instruments","S","Partisan","responsibility","Stop the Pollution",1],["Kolain","S","Partisan","back","Winds of Change",1],["Gibbledon Cogboggle","G","Partisan","meat","Windsong #1: Stranger in a Strange Land",1],["Gibbledon Cogboggle","G","Partisan","instruments","Windsong #2: Getting Down to Business",2],["Gibbledon Cogboggle","G","Partisan","Harmonic Disruptor","Windsong #3: Making Music",3],["Wilmina","G","Partisan","help","Eggscellent Eggs",4],["Gibbledon Cogboggle","G","Hero","ready to test","The Sound of Silence",5],["General Terasal","G","Hero","powerful","The Cacophony of Power",6,"Raid"]]],
+["City of Bronze",[["Alchemist Xortiv","S","Partisan","make","Stop the Dreams",1],["Joral","G","Partisan","check","Bronze #1: Dreams of Chaos",1],["Prisoner Il Iv Vio i","S","Mercenary","help","It's Only a Crime if You're Caught!",1],["Druthur","S","Mercenary","following","Ratting Out the Faithful / Silence is Golden",1],["Merchant Oarryn","S","Mercenary","help","Soliciting Trouble",1],["Culdylri","S","Mercenary","them","They Who Must Not Be Named",1],["Faltar","G","Partisan","help","Information is King",2],["Nulbar","G","Partisan","hail","Bronze #2: A Spy Among Us",3],["Caindi","G","Partisan","hail","Bronze #3: Restoring Order",4],["Vinloi","G","Partisan","hail","Bronze #4: Political Favors",5],["Archon Xalvir","G","Hero","appreciated","The Traitor Revealed",6],["General Tyronith","G","Hero","assistance","The Order of Three",7,"Raid"]]],
+["Sepulcher of Order",[["Sentry Stone of Illdaera","G","Hero","","Breaching the Barrier",1],["Sentry Stone of Illdaera","3–12","Mini-raid","","The Triune God",2]]]
+];
+const argath=`<details><summary>Argath <span class="tag">Tier 1</span></summary><div class="bd">
+<p><b>Kill tasks:</b> Collecting the Blades, Collecting the Steels, Gone Traitors Gone, Secure From Within, Sliming the Invaders (+2 Alaran each).</p>
+<table class="stack"><thead><tr><th>#</th><th>Task</th><th>Start</th><th>Short version</th></tr></thead><tbody>
+<tr><td>1</td><td>This Is Argath</td><td>Atleris, Council Pinnacle (council building, -10, 445)</td><td>Harvest 8 craet grain, deliver it around the city, kill 2 looters near Troopwielder Latakan</td></tr>
+<tr><td>2</td><td>Shoring Up Defenses</td><td>Troopwielder Baris</td><td>Damage 5 walls on the Neck below 80% and repair them with Brick and Mortar; shoot 6 siege runners with Balath's Bow</td></tr>
+<tr><td>3</td><td>Protect the Arms</td><td>Troopwielder Latakan</td><td>Destroy 5 Windsong transports with Mizzenblast's LRK400; kill Commanders Jesala, Ilvestra and Influencer Zagrala</td></tr>
+<tr><td>4</td><td>The Riddle of Steel</td><td>Atleris, then Mechanic Vitesal</td><td>Fuse living steel in the Belly with the FUSOR, collect a Legendary Steel Sword</td></tr>
+<tr><td>5</td><td>Breaking Ballistae</td><td>Atleris, then Alassin and Mizzenblast</td><td>Blow up 4 catapults with the Exoblast (20s cast), subdue Intellector Galdon</td></tr>
+<tr><td>6</td><td>Critical Mass</td><td>Bursin the Legend</td><td>Cool and kill the Steel Eruption with Cooling Pitchers</td></tr>
+</tbody></table>
+<p><b>Missions:</b> Reclaiming Argath, Illdaera's Vengeance (raid).</p>
+<h4>FUSOR combos (Riddle of Steel)</h4>
+<p>Get two mobs under 50%, close together, then click the FUSOR. Mezzed mobs fuse fine. Fused mobs hit for about 10.5k and AE.</p>
+<table class="stack"><thead><tr><th>Fuse</th><th>Becomes</th><th>Drops</th></tr></thead><tbody>
+<tr><td>Steel + steel</td><td>Quivering Steel</td><td>Twitching Drop of Steel</td></tr>
+<tr><td>Steel + blades</td><td>Mass of Blades</td><td>Bubbling Steel Knife</td></tr>
+<tr><td>Steel + cyclone</td><td>Churning Steel</td><td>Energized Steel Particulates</td></tr>
+<tr><td>Blades + cyclone</td><td>Steel Vortex</td><td>Steel Vortex Sliver</td></tr>
+<tr><td>Blades + blades</td><td>Fourfold Edge</td><td>Steel Multifacet</td></tr>
+<tr><td>Cyclone + cyclone</td><td>Steel Devastation</td><td>Steel Scrap Heap</td></tr>
+</tbody></table>
+<p class="tag">Running over a grey steel mass while holding the Legendary Steel Sword casts Steel Slumber on you (70k damage) and takes the sword.</p>
+</div></details>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('qz').innerHTML=argath+Z.map(([z,rows])=>`<details><summary>${esc(z)}</summary><div class="bd"><table class="stack"><thead><tr><th class="n">Order</th><th>Quest</th><th>Giver</th><th>Say</th><th>Type</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="n">${esc(r[5])}</td><td><b>${esc(r[4])}</b>${r[6]?` <span class="tag">· ${esc(r[6])}</span>`:''}</td><td>${esc(r[0])}</td><td>${r[3]?'“'+esc(r[3])+'”':''}</td><td>${esc(r[1])} ${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+
+const U='<span class="unc">unconfirmed</span>';
+const R=[
+["Argath: Avatar of Steel","Tier 1",`<p>Set up at the bottom of the spiral ramp, off to the side and out of line of sight. Say <b>"hear"</b> to Mechanic Vitesal at the zone-in to spawn the Avatar.</p><ol>
+<li>Tank the Avatar at the bottom of the ramp.</li><li>Click the bolt guns on the Neck ledges to hit the Avatar and spawn ooze adds. Kill the oozes; their shards are free-loot.</li>
+<li>Three shard clickers: one on the <b>north cart</b>, one on the <b>south cart</b>, one on the <b>water tower</b> (top level, launched by catapult).</li>
+<li>Carts: one person on a cart at a time, click only when it has stopped. Two shards bring it close, the third puts it in place (melt timer starts), the fourth makes the final move.</li>
+<li>Tower: four shards to position, the fifth drops the water. The tower person needs to kill glowing wisps that path at them and needs heals from position 4.</li>
+<li>Lock the carts in place, then drop the water. Water makes the Avatar damageable, then the carts explode. Small burn to finish.</li></ol>
+<div class="call warn"><b>Shard clickers:</b> have nothing targeted except yourself. Clicking a shard with a player targeted trades it to them.</div>`],
+["Valley of Lunanyn: Herald of Oratory","Tier 2",`<p>Open the chest at the entrance, then buy defenders from Quartermaster Gelblat with event currency. Defenders can't be placed where players stand. Every mob has a short-range, high-damage aura. The boss goes active where the wisp that enters the valley stops; once his shield breaks, full burn. If DPS is slow and the shield regenerates, finish from range.</p>
+<h4>Standard setup: 3 bruisers, 6 soothers, 6 archers</h4><ul><li>Bruisers in the valley in front of the two gods (Sol Ro, Rallos Zek) with overlapping AEs.</li><li>Three soothers behind each bruiser.</li><li>Soothers and archers east and west, away from the gods, where wisp pathing is heaviest.</li></ul>
+<h4>Defender-only setup: 6 bruisers, 2 soothers</h4><p>Don't kill the armies at all; just keep the bruisers and soothers healed. Four bruisers in the centre, one bruiser + soother pair to the east and one to the west. Paste these into your map file:</p>
+<div class="code"><button type="button" data-copy>Copy</button><pre>P 8.0927, -157.9301, -88.7532, 240, 240, 0, 3, bruiser
+P 38.9450, -156.5767, -88.5738, 240, 240, 0, 3, bruiser
+P 17.0242, -132.0660, -88.4356, 240, 240, 0, 3, bruiser
+P -9.2310, -132.7102, -88.4346, 240, 240, 0, 3, bruiser
+P 209.6105, -243.8904, -49.1130, 240, 0, 0, 3, bruiser
+P 210.9187, -250.6706, -49.0925, 240, 0, 0, 3, soother
+P -343.7602, -162.2153, -47.4325, 240, 0, 0, 3, bruiser
+P -342.0126, -166.2019, -49.0996, 240, 0, 0, 3, soother</pre></div>`],
+["Sarith: The Defeat of Prexus","Tier 2",`<ol><li><b>Phase 1:</b> set up at the SE seawall. Saying the final phrase spawns the Captain and adds immediately, so have a monk Voidance and ready to hail adds. Split them and kill the Captain last (or train the adds off and have an SK hold the Captain). Hail the NPC that spawns to port to the boats.</li>
+<li><b>Phase 2:</b> north on the seawall. Root (shaman Spiritual Rebuke) or mez the adds, split off the Captain, kill only him, memblur the rest. Hail the NPC to port to the conch.</li>
+<li><b>Phase 3:</b> talk to the NPC on the conch. Sea monsters; set up SE of the conch. The Shark King's adds are mezzable.</li>
+<li><b>Phase 4:</b> go up the conch, talk only to the High Priest. When he ports to you, face him toward the conch to avoid knockback and burn. Kill or offtank adds depending on DPS.</li></ol>`],
+["Beasts' Domain: King of the Beasts","Tier 3",`<ul><li>No longer seems to switch forms. Not rooted in the centre, so pull him slightly out of his valley for better line of sight.</li>
+<li>Kill the adds that spawn every 20% and every 3 minutes.</li><li>Heavy AE damage and sometimes a silence; stay outside 120 range if your job allows. ${U}</li>
+<li>Charms his tank, so have a backup knight ready to swap in.</li></ul>`],
+["Rubak Oseka: Time and Tides","Tier 3",`<p>The hardest part is the first few minutes. The event starts when you click the water vial.</p><ul>
+<li>Pre-assign tanks to all six priests and healers to each tank. Slow everything fast (usually needs the debuff plus focus arcanum). Re-slow every time a priest swaps with a clone.</li>
+<li>Keep them separated so AEs don't overlap. Pull one at a time away from the others to kill it, or it gets healed by the others' AEs. DPS early to grind through clones until you're tanking one.</li>
+<li><b>Stay out of the water</b> or you spawn adds. Levitate helps against knockback.</li>
+<li><b>Whirlpool:</b> agree on a spot to run to if you're targeted (we use the ends of the hallways).</li>
+<li><b>Adds:</b> a small team (about 3 DPS and a monk) kills them before they reach the water. They drop clickable items; farm 12 clicks (9 seems to be enough).</li>
+<li>Hold the last priest at about 20% until you have 12 clicks, count down, everyone clicks at once. The boss goes inactive and new adds path to the water; kill them all fast.</li></ul>`],
+["Resplendent Temple: Two Sides of the Stone","Tier 3",`<p>No banner in. Each split must be <b>balanced to within 5%</b> all the way down. Plan how you'll call the 25% phase. The HoT Dreams of Darkness trigger may need to be turned off. ${U}</p>
+<h4>Main room</h4><ul><li><b>Avatar of Ladrys:</b> kill the darkness that spawns instantly. Big AE damage and a Kerafyrm-style silence each percent.</li><li><b>Avatar of Sholoth:</b> black oozes spawn on random people; get out of them.</li><li>After enough damage the Avatar despawns; you have a few minutes to set up at each side's port and rebuff.</li></ul>
+<h4>75% (balance within 5%)</h4><ul><li><b>SW Splendor:</b> 5 people must be buffless (kill songs and auras too). Use one group that isn't the tank's. Watch recourse effects.</li><li><b>SE Decay:</b> stack on the boss with 12 people carrying the debuff at all times. It's a melee slow and a DoT, so casters are better here. <b>Do not cure it at all</b>, including splashes and cure-throughs.</li></ul>
+<h4>50% (balance within 5%)</h4><p>Every 30 seconds three random players get an emote per side (it goes to shout, and so do failures). The tank never got it. Kill adds fast.</p><ul><li><b>Splendor:</b> run to the Purity Stone. Only 3 can use it and it spawns in a random window, so stay near the boss.</li><li><b>Decay:</b> throw yourself out the window, no levitate. Set up by the window. Extra people can jump safely, which helps boxers.</li></ul>
+<h4>25% (balance within 5%): the book chain</h4><p>A book lands on a random person's cursor when you enter. Build a <b>chain of 6 players</b> per side who pass it along; whoever uses it is silenced. To pass it, target the next person and click.</p><ul><li><b>Splendor: Book of Prayers.</b> Inner Darkness adds (up to ~15k, immune to mez and stun, single-target rampage) cast Inner Darkness if not killed within 15 seconds.</li><li><b>Decay: Book of Chants.</b> Black oozes with damage auras spawn on random people.</li></ul>
+<p>Example hotkeys. Change the target to the next person in your chain. Decay announces in /ooc and Splendor in /shout on purpose, so the two chains don't get mixed up.</p>
+<div class="two"><div class="code"><button type="button" data-copy>Copy</button><pre>/pause 5, /autoinventory
+/pause 10, /target NextPlayer
+/pause 5, /useitem Book of Chants
+/ooc %T has the Book of Chants
+/tt You have the book</pre></div>
+<div class="code"><button type="button" data-copy>Copy</button><pre>/pause 5, /autoinventory
+/pause 10, /target NextPlayer
+/pause 5, /useitem Book of Prayers
+/shout %T has the Book of Prayers
+/tt You have the book</pre></div></div>`],
+["Pillars of Alra: Unearthing Alra","Tier 4",`<p>Four pillar rooms: Green (Nature), Blue (Arcane), Black (Shadow), White (Light).</p>
+<h4>Black (Shadow)</h4><ul><li>Whoever is first on aggro must be in melee range or the AEs wipe you. Belly-cast, use SK tanks.</li><li>Locks every 10% until 30%, spawning adds: Reborn east of the boss, Imperious west. The main SK picks up Reborn and tanks both. Everyone else at max melee; healers outside melee range for rampage.</li>
+<li><b>Imperious</b> is kited by an SK with SoW (no bard speed or Spirit of Cheetah), starting near the wall and circling the pillars on the other side. If the SK gets too far it drops aggro and runs to someone else. Its snare is curse counters: a snared kiter should FD and get a curse cure (bard or shaman).</li></ul>
+<h4>Final boss</h4><p>Spawns east. Big AE, needs lots of AE healing. Don't face the things circling the outer rim.</p>`],
+["Windsong: The Cacophony of Power","Tier 4",`<ul><li>Lots of AE healing. Four tanks on the bats on the outer ring; set the main boss up on the west side.</li><li>Bats are buggy: sometimes all at once, sometimes one by one, sometimes they reactivate after 50% (possibly low DPS). DPS them to 50%; once locked they move and stack on the boss, then move him east.</li>
+<li>At 85%, 55% and 35% you get an instrument phase: an SK AE-aggros and deflects them, or kites them. Leave one instrument up.</li>
+<li>Dreamers spawn from 100%, east and west, melee them. <b>Engage all of them or the event resets.</b></li>
+<li>Under 20%, load DoTs, push to the lock and let the DoTs tick him out.</li></ul>`],
+["City of Bronze: The Order of Three","Tier 4",`<p>Banner works. Phase 1 saves before phase 2, so take a med break between.</p>
+<h4>Phase 1</h4><p>Move around the city killing adds on the way to each boss; keep up. NW and SE have bad AEs, so stay at max range. NE: adds, a 50-range nuke/stun. SW: melee slow. The stacking debuff isn't worth worrying about.</p>
+<h4>Phase 2: centre of the city</h4><ul><li>Four named: <b>Grand Archon Soliran</b> (west), <b>Arch Carnifex Wilo</b> (north), <b>Chief Official Pyntara</b> (south), <b>High Priest Jerinos</b> (rooftop, only active while people are up there).</li>
+<li>Not a balance event, no order or timer. But with more than one named alive, each locks after about 20–25% until it next powers up. With one left there's no lock.</li>
+<li>The fight always starts on the Archon. At 20% the group of whoever's on aggro is ported to the roof. Send a melee group with an SK: kill the archers first (they die fast), then the High Priest. The roof is where you want to burn.</li>
+<li><b>Archon:</b> 100-range big AE nuke on the hate list when empowered. <b>Pyntara:</b> targeted viral; if hit, run 100 away from everyone. <b>Carnifex:</b> Infinite Pain (100k + stun + blind on the hate list) is blocked by standing in the moving Dream Guard aura while he's empowered.</li>
+<li>A trash group (with a tracker) kills adds before they reach the raid; southwest is a good post. Disease cure for the green horror trash.</li>
+<li>Standard approach: two groups per boss plus a roaming add group, keeping people off hate lists. Later in the expansion people can just survive the Carnifex AE.</li></ul>`],
+["Sepulcher West: Two Faces, One Vision","Sepulcher",`<ol><li>Kill 3 adds, bring him to 90%, take the portal.</li><li>Bring him to 80%; the Light assignment takes the portal.</li><li>Bring him to 20%. Balancing on the way down means no cocoons or pillars. Debuffs stack over time: switch sides at 3 stacks.</li><li>The Decay assignment goes through to the Light side. Full burn: lots of AE and a mana drain. <b>Stay out of the totems.</b></li></ol><p>The next event is in the same DZ.</p>`],
+["Sepulcher West: Raising the Dead","Sepulcher",`<ol><li>Kill the 3 Priests of Oseka to start.</li><li>Heal the Spirits of Kolos, Lunanyn and Illdaera to 95% while killing adds. Focus the beholders attacking whichever spirit you're healing.</li><li>When the last spirit hits 100%, the Herald of Oseka goes active. Burn him. If he becomes a Crystallized Cocoon, back off beyond 200 and wait for him to respawn.</li></ol>`],
+["Sepulcher East: Fumerak the Quintessence","Sepulcher",`<ol><li><b>Phase 1:</b> tank and spank two named, then move together into the north hallway.</li><li><b>Phase 2:</b> pull and kill the 12 groups one at a time, fast. Paladin splash for curse cures. When all 12 are dead the final boss goes active; pull him in right away.</li><li><b>Phase 3: Fumerak.</b> Raid leader puts all 5 statues on XTarget to see which is about to explode. Safest is very slow DPS from shadow classes (2 necros is enough) once he's at 93%, since healing builds Light the fastest. A set of 4 adds spawns at 93% and every 5% after. Skip splash and MGB heals; they max Light faster. With both the Light and Shadow debuffs, healing is badly reduced, so use armors.</li></ol><p><b>Click team:</b> monks or other dependable players, one per crystal, find the right pattern by trial and error to clear debuffs.</p>`],
+["Sepulcher Order: Cacophony of Oratory","Sepulcher",`<ul><li>Move the raid into place first, then talk to Morell to start (he takes about a minute to path over). Tank grabs the boss.</li><li><b>Not a burn fight.</b> Pushing more than 20% every 2 minutes spawns penalty statues and will likely wipe you.</li>
+<li>At 84%, SKs pick up scrolls for the up-top tornado and statues. Aggro the opposite statue (east SK takes west, west takes east), keep building aggro and stay in melee of the other one. A statue with nobody in melee range AE-silences.</li>
+<li>No real emotes between 80% and 50%, so you can stack then. Otherwise spread out: failures AE on the person who failed, and stacked failures kill.</li><li>Get adds off Morell as they spawn.</li></ul><p>The Triune God is next, in the same DZ.</p>`],
+["Sepulcher Order: The Triune God","Sepulcher",`<p>Takes 5 minutes to spin up after activation. Eight relics, each with a defender (30%), an Avatar (60%) and a Shard (80%) as it regenerates.</p>
+<h4>Phase 1: relics</h4><ul><li>Assign a DPS to each relic. When the Triunity goes aggro, a random relic regenerates to 100%; don't damage it.</li><li>Pairs: Alra & Kolos, Illdaera & Ryken, Ladrys & Sholoth, Lunanyn & Oseka. Let a relic regen to 60% to spawn its Avatar, but <b>never to 80%</b> (a Shard powers up the Triune God).</li>
+<li>DPS followers to 50% and charm them, put them on the Avatar, bring the Avatar to 50% and it becomes its tank's pet. Send it onto the opposite Shard, kill the Shard, then DPS the boss in the window. The Avatar's tank can't have a pet, FD or invis.</li><li>Phase 1 emotes (duck at the right relic) barely matter. Shard curses, diseases and poisons are handled by normal healing and paladin splash.</li></ul>
+<h4>Phase 2</h4><ul><li>Fight at max melee on the north side. Everyone gets on the hate list right away, including after a rez.</li><li>When a relic goes active, destroy it. Shards spawn on everyone, so move south until they explode, then back in. Destroy all eight.</li>
+<li><b>"___ shall be erased from our memory"</b> or <b>"We shall remove ___'s mind":</b> that player runs east or west (not south), away from the raid, within 5 seconds.</li></ul>
+<h4>Phase 3: the gods (to 10%)</h4><ul><li>Two groups go upstairs and get aggro on the Triunity at the start, then stay out of line of sight. Everyone else stays out of its line of sight.</li><li>Tanks: 3 warriors, a paladin, priests. Two DPS groups of 2 SKs, 2 healers, necros and other DPS (necros can pre-dot once a god is chosen).</li>
+<li>"We grow tired of your worthless efforts": swap tanks. "Points toward ___": get out of line of sight or be stunned. The "Do you know what it is to lead" emote didn't seem to matter.</li><li><b>Never more than 12 players on a Norrathian god's hate list</b> or you'll likely get mass-charmed. Skip chorus, MGB and splash upstairs to be safe.</li><li>Track the god order. Wrong god? Offtank it rather than kill it and wait for the next roll. Four unlocks is the fastest seen.</li></ul>
+<h4>Phase 4 (10%)</h4><p>Hits hard with a full AE rampage, but it's short. Armor up and full burn.</p>`]
+];
+document.getElementById('rz').innerHTML=R.map(([t,tier,b])=>`<details><summary>${t} <span class="tag">${tier}</span></summary><div class="bd">${b}</div></details>`).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentElement.querySelector('pre').textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select and copy'})});
+
+const ids=['start','zones','alaran','quests','raids','gear','spells','resources'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'start';for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===id);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id)};
+addEventListener('hashchange',()=>{show();document.querySelector('nav').scrollIntoView({block:'start'})});show();
+}
+</script>
+</body>
+</html>
