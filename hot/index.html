@@ -58,8 +58,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
 summary{cursor:pointer;padding:14px 18px;font-family:Cinzel,serif;font-size:19px;color:#fff;min-height:44px;list-style:none;display:flex;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
+summary .nm{flex:1}
 summary::after{content:"+";color:var(--acc);margin-left:auto}
-.pill{flex:none;font:700 13px "Source Sans 3",sans-serif;border:1px solid currentColor;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.pill{flex:none;min-width:72px;text-align:center;font:700 13px "Source Sans 3",sans-serif;border:1px solid currentColor;border-radius:999px;padding:1px 10px;white-space:nowrap}
 .qt{table-layout:fixed}.qt .c-o{width:64px}.qt .c-g{width:22%}.qt .c-s{width:20%}.qt .c-t{width:64px}
 .qt td:first-child,.qt th:first-child,.qt td:last-child,.qt th:last-child{text-align:center}
 .qt td{overflow-wrap:anywhere}details[open] summary::after{content:"–"}
@@ -283,7 +284,7 @@ const QID={"An Expedition Gone Awry":5125,"Uncovering the Truth":5126,"A Cursed 
 "Morell's Sanctuary":5245,"Dreamland Assault":5246,"The Key to the Tower":5247,"Morell's Challenge":5248,"Morell Ascendant":5249,"Me Gold!":5277,"Stash and Go":5276};
 const QU=id=>'https://everquest.allakhazam.com/db/quest.html?quest='+id;
 const ql=n=>QID[n]?`<a href="${QU(QID[n])}">${esc(n)}</a>`:esc(n);
-document.getElementById('qz').innerHTML=Z.map(([z,t,rows])=>`<details><summary>${esc(z)} <span class="pill ${t}">Tier ${t.slice(1)}</span></summary><div class="bd"><table class="stack qt"><colgroup><col class="c-o"><col><col class="c-g"><col class="c-s"><col class="c-t"></colgroup><thead><tr><th>Order</th><th>Quest</th><th>Giver</th><th>Say</th><th>Type</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${ql(r[1])}</b>${r[5]?` <span class="tag">· ${esc(r[5])}</span>`:''}</td><td>${esc(r[2])}</td><td>${r[3]?'“'+esc(r[3])+'”':''}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+document.getElementById('qz').innerHTML=Z.map(([z,t,rows])=>`<details><summary><span class="pill ${t}">Tier ${t.slice(1)}</span><span class="nm">${esc(z)}</span></summary><div class="bd"><table class="stack qt"><colgroup><col class="c-o"><col><col class="c-g"><col class="c-s"><col class="c-t"></colgroup><thead><tr><th>Order</th><th>Quest</th><th>Giver</th><th>Say</th><th>Type</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${ql(r[1])}</b>${r[5]?` <span class="tag">· ${esc(r[5])}</span>`:''}</td><td>${esc(r[2])}</td><td>${r[3]?'“'+esc(r[3])+'”':''}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
 
 const U='<span class="unc">unconfirmed</span>';
 const R=[
@@ -410,7 +411,7 @@ The 16 are immune to stun, mez and root. Statues in the lobby don't aggro.</li>
 <li>Enchanter, necro or SK debuffs strip his damage shield.</li></ul>`]
 ];
 const RID=[5212,5213,5280,5250,5281,5233,5282,5283,5284,5285,5289,5291,5292,5293,5294,5295,5296,5297];
-document.getElementById('rz').innerHTML=R.map(([t,tier,b],i)=>`<details><summary>${t} <span class="pill ${tier.startsWith('Tier 1')?'T1':tier.startsWith('Tier 2')?'T2':tier.startsWith('Tier 3')?'T3':'T4'}">${tier}</span></summary><div class="bd">${b}<p class="tag"><a href="${QU(RID[i])}">Full event walkthrough and loot on Allakhazam</a></p></div></details>`).join('');
+document.getElementById('rz').innerHTML=R.map(([t,tier,b],i)=>`<details><summary><span class="pill ${tier.startsWith('Tier 1')?'T1':tier.startsWith('Tier 2')?'T2':tier.startsWith('Tier 3')?'T3':'T4'}">${tier}</span><span class="nm">${t}</span></summary><div class="bd">${b}<p class="tag"><a href="${QU(RID[i])}">Full event walkthrough and loot on Allakhazam</a></p></div></details>`).join('');
 
 // Rank II/III choices per class: [86 Minor, 87 Lesser, 88 Median, 89 Greater, 90 Glowing]
 const SP={
