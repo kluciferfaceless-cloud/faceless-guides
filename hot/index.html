@@ -78,6 +78,13 @@ details ul,details ol{margin:.3em 0 1em;padding-left:1.3em}li{margin:.2em 0}
 .classes button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 15px "Source Sans 3",sans-serif;min-height:44px;cursor:pointer}
 .classes button:hover{color:#fff}.classes button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#fff}
 #sp ul{margin:0;padding-left:1.1em}#sp li{margin:.15em 0}
+.lt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:18px 0}
+.ltc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 18px}
+.ltc h4{margin:0 0 8px;font-family:Cinzel,serif;font-size:20px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ltc h4 span{font:700 14px "Source Sans 3",sans-serif;color:var(--c);white-space:nowrap}
+.ltc .z{color:#ffd2c2;font-weight:700;margin:10px 0 2px;font-size:15px}
+.ltc .row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ltc .row:last-child{border-bottom:0}.ltc .row b{color:var(--mute);font-weight:600;white-space:nowrap}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px);text-align:center}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.hop{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.qt,.qt tbody{display:block}.qt colgroup{display:none}.qt td:first-child,.qt td:last-child{text-align:start}}
@@ -214,6 +221,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </ul>
 <p class="tag">Tick Tock's and Ritual of Terror's chests have been reported as locked: bring a flagged rogue or bard. <span class="unc">unconfirmed</span></p>
 
+<h3>Mischief loot tiers</h3>
+<p>Mischief runs random loot: a chest can drop anything from its loot tier's pool, not just its own event's list. Raids are grouped into three loot tiers, numbered best first, so <b>Loot Tier 1 is Sanctum Somnium</b>. Each chest links to its event page and loot list on Allakhazam.</p>
+<div class="lt" id="lt"></div>
 <h3>Dream Motes and Dream Delvers</h3>
 <p>Tasks pay Dream Motes (5 to 60 each; missions pay most) and Dream Delvers faction. Rotharran Radhelm sells for 30 motes: some Rk. I spells (indifferent), and jewelry, belts, cloaks and charms in three sets that unlock with faction: Fearful Reverie (apprehensive), Disturbing Visions (amiable), Elusive Eidolon (kindly).</p>
 </section>
@@ -410,6 +420,10 @@ The 16 are immune to stun, mez and root. Statues in the lobby don't aggro.</li>
 <li>At 20%, click a <b>Staff of Arcane Dispossession</b> on him to finish. Skip it and he may start death touching.</li>
 <li>Enchanter, necro or SK debuffs strip his damage shield.</li></ul>`]
 ];
+const LT=[["Loot Tier 1","var(--t4)",2070,[["Sanctum Somnium: Raid Instance",[["an ornate chest - Somnium Event 1",5291],["an ornate chest - Somnium Event 2",5292],["an ornate chest - Somnium Event 3",5293],["an ornate chest - Somnium Event 4",5294],["an ornate chest - Somnium Event 5",5295],["an ornate chest - Somnium Event 6",5296],["an ornate chest - Somnium Event 7",5297]]]]],
+["Loot Tier 2","var(--t3)",1930,[["House of Thule Upper: Guardian of the House",[["an ornate chest - Guardian of the House",5282]]],["Al`Kabor's Nightmare: At World's End",[["an ornate chest - At World's End",5283]]],["Fear Itself: Cazic's Final Stand",[["an ornate chest - Cazic's Final Stand",5285]]],["Miragul's Phylactery",[["an ornate chest - The Force of Eternity",5284]]],["Morell's Castle: The Awakening",[["an ornate chest - The Awakening",5289]]]]],
+["Loot Tier 3","var(--t2)",null,[["Feerrott, the Dream: Ritual of Terror",[["an ornate chest - Ritual of Terror",5212,1550]]],["House of Thule: Tick Tock",[["an ornate chest - Tick Tock",5213,1550]]],["Erudin Burning: The Torches of Truth",[["an ornate chest - The Torches of Truth",5233,1730]]],["The Grounds: The Roots of Evil",[["an ornate chest - The Roots of Evil",5280,1730]]],["The Library: The Librarian's Nightmare",[["a blood-stained chest",5281,1730]]],["The Well: Terror in the Dark",[["an ornate chest - Terror in the Dark",5250,1730]]]]]];
+document.getElementById('lt').innerHTML=LT.map(([n,c,hp,zs])=>`<div class="ltc" style="--c:${c}"><h4>${n}<span>${hp?'HP '+hp:'HP 1550–1730'}</span></h4>${zs.map(([z,ch])=>`<div class="z">${esc(z)}</div>${ch.map(([t,id,h])=>`<div class="row"><a href="${QU(id)}">${esc(t)}</a><b>${h||hp}</b></div>`).join('')}`).join('')}</div>`).join('');
 const RID=[5212,5213,5280,5250,5281,5233,5282,5283,5284,5285,5289,5291,5292,5293,5294,5295,5296,5297];
 document.getElementById('rz').innerHTML=R.map(([t,tier,b],i)=>`<details><summary><span class="pill ${tier.startsWith('Tier 1')?'T1':tier.startsWith('Tier 2')?'T2':tier.startsWith('Tier 3')?'T3':'T4'}">${tier}</span><span class="nm">${t}</span></summary><div class="bd">${b}<p class="tag"><a href="${QU(RID[i])}">Full event walkthrough and loot on Allakhazam</a></p></div></details>`).join('');
 
